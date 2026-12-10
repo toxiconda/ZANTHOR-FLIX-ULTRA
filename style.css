@@ -924,3 +924,16 @@ a {
     padding: 0 15px;
   }
 }
+.brand img {
+  width: 175px;
+  height: 55px;
+  object-fit: contain;
+  display: block;
+}
+
+@media (max-width: 650px) {
+  .brand img {
+    width: 135px;
+    height: 45px;
+  }
+}
