@@ -1,172 +1,171 @@
 
-const contents = [
-  {
-    id: 1,
-    title: "THE LAST EMPIRE",
-    category: "Action",
-    type: "Film",
-    year: "2026",
-    duration: "2h 08min",
-    rating: "9.2",
-    tag: "EXCLUSIF",
-    image: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700",
-    description: "Dans un monde mystérieux, un jeune héros découvre un secret capable de changer le destin de l'humanité.",
-    video: "",
-    download: "",
-    trending: true
-  },
-  {
-    id: 2,
-    title: "SHADOW WARRIOR",
-    category: "Action",
-    type: "Film",
-    year: "2026",
-    duration: "1h 52min",
-    rating: "8.9",
-    tag: "TOP FILM",
-    image: "https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=700",
-    description: "Un guerrier solitaire doit protéger son royaume contre une menace inconnue.",
-    video: "",
-    download: "",
-    trending: true
-  },
-  {
-    id: 3,
-    title: "DARK UNIVERSE",
-    category: "Science-fiction",
-    type: "Film",
-    year: "2025",
-    duration: "2h 01min",
-    rating: "8.7",
-    tag: "POPULAIRE",
-    image: "https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=700",
-    description: "Une expédition spatiale découvre un univers que personne ne croyait possible.",
-    video: "",
-    download: "",
-    trending: true
-  },
-  {
-    id: 4,
-    title: "THE FINAL KING",
-    category: "Drame",
-    type: "Film",
-    year: "2025",
-    duration: "1h 48min",
-    rating: "8.5",
-    tag: "À DÉCOUVRIR",
-    image: "https://images.unsplash.com/photo-1518709594023-6eab9bab7b23?w=700",
-    description: "Un roi doit choisir entre son peuple et son propre destin.",
-    video: "",
-    download: "",
-    trending: false
-  },
-  {
-    id: 5,
-    title: "INTO THE NIGHT",
-    category: "Action",
-    type: "Série",
-    year: "2026",
-    duration: "8 épisodes",
-    rating: "9.0",
-    tag: "NOUVEAU",
-    image: "https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=700",
-    description: "Une série dramatique dans laquelle chaque nuit apporte un nouveau mystère.",
-    video: "",
-    download: "",
-    trending: true
-  },
-  {
-    id: 6,
-    title: "NEON CITY",
-    category: "Science-fiction",
-    type: "Série",
-    year: "2025",
-    duration: "10 épisodes",
-    rating: "8.6",
-    tag: "SÉRIE",
-    image: "https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=700",
-    description: "Une métropole futuriste cache un immense complot.",
-    video: "",
-    download: "",
-    trending: false
-  },
-  {
-    id: 7,
-    title: "NINJA LEGACY",
-    category: "Anime",
-    type: "Anime",
-    year: "2026",
-    duration: "24 épisodes",
-    rating: "9.5",
-    tag: "ANIME",
-    image: "https://images.unsplash.com/photo-1578632767115-351597cf2477?w=700",
-    description: "Un jeune ninja part à la recherche de son véritable pouvoir.",
-    video: "",
-    download: "",
-    trending: true
-  },
-  {
-    id: 8,
-    title: "CRIMSON SOUL",
-    category: "Anime",
-    type: "Anime",
-    year: "2025",
-    duration: "12 épisodes",
-    rating: "9.1",
-    tag: "ANIME",
-    image: "https://images.unsplash.com/photo-1578632767115-351597cf2477?w=700",
-    description: "Une aventure fantastique entre pouvoirs et légendes.",
-    video: "",
-    download: "",
-    trending: false
-  },
-  {
-    id: 9,
-    title: "LOST KINGDOM",
-    category: "Drame",
-    type: "Film",
-    year: "2025",
-    duration: "1h 55min",
-    rating: "8.4",
-    tag: "FILM",
-    image: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=700",
-    description: "Une aventure dans un royaume oublié.",
-    video: "",
-    download: "",
-    trending: false
-  },
-  {
-    id: 10,
-    title: "BEYOND SPACE",
-    category: "Science-fiction",
-    type: "Film",
-    year: "2026",
-    duration: "2h 12min",
-    rating: "9.0",
-    tag: "4K",
-    image: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=700",
-    description: "L'humanité découvre une nouvelle frontière dans l'espace.",
-    video: "",
-    download: "",
-    trending: false
-  }
-];
+/* ==========================================
+   ZANTHOR FLIX ULTRA
+   AUTOMATIC TMDB CATALOGUE
+   Node.js + Express + Render
+========================================== */
 
-// ELEMENTS
-const $ = id => document.getElementById(id);
+const API_BASE = "https://zanthor-flix-server.onrender.com";
 
+const TMDB_IMAGE = "https://image.tmdb.org/t/p/w500";
+
+let contents = [];
 let activeFilter = "Tous";
 let selectedContent = null;
+let remoteResults = null;
+let searchTimer = null;
+let searchRequest = 0;
 
+const $ = id => document.getElementById(id);
+
+// GENRES TMDB
+const genres = {
+  28: "Action",
+  12: "Aventure",
+  16: "Animation",
+  18: "Drame",
+  27: "Horreur",
+  35: "Comédie",
+  53: "Thriller",
+  878: "Science-fiction",
+  14: "Fantastique",
+  10749: "Romance",
+  80: "Crime",
+  99: "Documentaire",
+  9648: "Mystère",
+  10751: "Familial"
+};
+
+// TOAST
 function showToast(message) {
   const toast = $("toast");
+  if (!toast) return;
+
   toast.textContent = message;
   toast.classList.add("show");
 
   clearTimeout(showToast.timer);
+
   showToast.timer = setTimeout(() => {
     toast.classList.remove("show");
   }, 2800);
+}
+
+// APPEL API
+async function apiRequest(endpoint) {
+  const response = await fetch(API_BASE + endpoint);
+
+  if (!response.ok) {
+    throw new Error("Erreur API : " + response.status);
+  }
+
+  return response.json();
+}
+
+// CONVERSION DES DONNEES TMDB
+function formatContent(item, forcedType = null) {
+  const isMovie = item.media_type
+    ? item.media_type === "movie"
+    : forcedType === "Film";
+
+  const originalTitle =
+    item.title || item.name || "Titre inconnu";
+
+  const genreIds = item.genre_ids || [];
+
+  const isAnime =
+    genreIds.includes(16) &&
+    item.original_language === "ja";
+
+  const type = isAnime
+    ? "Anime"
+    : isMovie
+      ? "Film"
+      : "Série";
+
+  const date = item.release_date || item.first_air_date || "";
+
+  const year = date
+    ? date.substring(0, 4)
+    : "Année inconnue";
+
+  const category = genreIds.length
+    ? genres[genreIds[0]] || "Divertissement"
+    : "Divertissement";
+
+  const image = item.poster_path
+    ? TMDB_IMAGE + item.poster_path
+    : "";
+
+  return {
+    id: `${type}-${item.id}`,
+    tmdbId: item.id,
+    title: originalTitle,
+    category,
+    type,
+    year,
+    duration: isMovie ? "Film" : "Série TV",
+    rating: Number(item.vote_average || 0).toFixed(1),
+    tag: isAnime ? "ANIME" : "TMDB",
+    image,
+    description:
+      item.overview || "Aucune description disponible.",
+    video: "",
+    download: "",
+    trending: false,
+    backdrop: item.backdrop_path
+      ? "https://image.tmdb.org/t/p/original" +
+        item.backdrop_path
+      : image
+  };
+}
+
+// CHARGEMENT DES CATALOGUES
+async function loadCatalogue() {
+  try {
+    showToast("Chargement du catalogue...");
+
+    const [trending, movies, series] = await Promise.all([
+      apiRequest("/api/movies/trending"),
+      apiRequest("/api/movies/popular"),
+      apiRequest("/api/series/popular")
+    ]);
+
+    const all = new Map();
+
+    (trending.results || []).forEach(item => {
+      const formatted = formatContent(item);
+      formatted.trending = true;
+      all.set(formatted.id, formatted);
+    });
+
+    (movies.results || []).forEach(item => {
+      const formatted = formatContent(item, "Film");
+      all.set(formatted.id, {
+        ...all.get(formatted.id),
+        ...formatted,
+        trending: all.get(formatted.id)?.trending || false
+      });
+    });
+
+    (series.results || []).forEach(item => {
+      const formatted = formatContent(item, "Série");
+      all.set(formatted.id, {
+        ...all.get(formatted.id),
+        ...formatted,
+        trending: all.get(formatted.id)?.trending || false
+      });
+    });
+
+    contents = Array.from(all.values());
+
+    renderAll();
+
+    showToast(contents.length + " contenus chargés !");
+  } catch (error) {
+    console.error("Catalogue :", error);
+    showToast("Impossible de charger le catalogue. Réessaie.");
+  }
 }
 
 // CREATION DES CARTES
@@ -179,7 +178,10 @@ function createCard(item) {
 
   const art = document.createElement("div");
   art.className = "poster-art";
-  art.style.backgroundImage = `url("${item.image}")`;
+
+  art.style.backgroundImage = item.image
+    ? `url("${item.image}")`
+    : "linear-gradient(135deg,#171923,#540019)";
 
   const tag = document.createElement("span");
   tag.className = "poster-tag";
@@ -202,13 +204,18 @@ function createCard(item) {
   title.textContent = item.title;
 
   const details = document.createElement("p");
-  details.textContent = `${item.year} • ${item.type} • ★ ${item.rating}`;
+
+  details.textContent =
+    `${item.year} • ${item.type} • ★ ${item.rating}`;
+
   details.classList.add("movie-rating");
 
   info.append(title, details);
   card.append(poster, info);
 
-  card.addEventListener("click", () => openContent(item.id));
+  card.addEventListener("click", () => {
+    openContent(item.id);
+  });
 
   return card;
 }
@@ -216,6 +223,8 @@ function createCard(item) {
 // AFFICHAGE DES CARROUSELS
 function renderRow(elementId, items) {
   const container = $(elementId);
+  if (!container) return;
+
   container.replaceChildren();
 
   items.forEach(item => {
@@ -223,6 +232,7 @@ function renderRow(elementId, items) {
   });
 }
 
+// AFFICHAGE GENERAL
 function renderAll() {
   renderRow(
     "trendingRow",
@@ -247,15 +257,21 @@ function renderAll() {
   renderCatalog();
 }
 
-// CATALOGUE
+// CATALOGUE ET FILTRES
 function renderCatalog() {
-  const query = $("searchInput").value.toLowerCase().trim();
+  const query = $("searchInput").value
+    .toLowerCase()
+    .trim();
 
-  const filtered = contents.filter(item => {
+  const source = remoteResults !== null
+    ? remoteResults
+    : contents;
+
+  const filtered = source.filter(item => {
     const matchesCategory =
       activeFilter === "Tous" ||
       item.category === activeFilter ||
-      (activeFilter === "Série" && item.type === "Série");
+      item.type === activeFilter;
 
     const matchesSearch =
       item.title.toLowerCase().includes(query) ||
@@ -289,7 +305,32 @@ document.querySelectorAll(".filter").forEach(button => {
   });
 });
 
-// RECHERCHE
+// RECHERCHE AUTOMATIQUE TMDB
+async function searchTMDB(query) {
+  const requestId = ++searchRequest;
+
+  try {
+    const data = await apiRequest(
+      "/api/search?q=" + encodeURIComponent(query)
+    );
+
+    if (requestId !== searchRequest) return;
+
+    remoteResults = (data.results || [])
+      .filter(item =>
+        item.media_type === "movie" ||
+        item.media_type === "tv"
+      )
+      .map(item => formatContent(item));
+
+    renderCatalog();
+  } catch (error) {
+    console.error("Recherche :", error);
+    showToast("Erreur pendant la recherche.");
+  }
+}
+
+// OUVERTURE DE LA RECHERCHE
 $("searchToggle").addEventListener("click", () => {
   $("searchPanel").classList.toggle("show");
 
@@ -298,8 +339,12 @@ $("searchToggle").addEventListener("click", () => {
   }
 });
 
+// SAISIE RECHERCHE
 $("searchInput").addEventListener("input", () => {
+  const query = $("searchInput").value.trim();
+
   activeFilter = "Tous";
+  remoteResults = null;
 
   document.querySelectorAll(".filter").forEach(button => {
     button.classList.toggle(
@@ -308,15 +353,21 @@ $("searchInput").addEventListener("input", () => {
     );
   });
 
+  clearTimeout(searchTimer);
   renderCatalog();
 
-  if ($("searchInput").value.trim()) {
-    $("allContent").scrollIntoView({ behavior: "smooth" });
-  }
+  if (!query) return;
+
+  searchTimer = setTimeout(() => {
+    searchTMDB(query);
+  }, 500);
 });
 
+// EFFACER RECHERCHE
 $("clearSearch").addEventListener("click", () => {
   $("searchInput").value = "";
+  remoteResults = null;
+  searchRequest++;
   renderCatalog();
 });
 
@@ -331,7 +382,7 @@ document.querySelectorAll(".nav-link").forEach(link => {
   });
 });
 
-// DEFILEMENT DES CARROUSELS
+// DEFILEMENT CARROUSELS
 document.querySelectorAll(".arrow-btn").forEach(button => {
   button.addEventListener("click", () => {
     const row = $(button.dataset.scroll);
@@ -344,13 +395,18 @@ document.querySelectorAll(".arrow-btn").forEach(button => {
   });
 });
 
-// OUVERTURE DES FICHES
+// OUVERTURE FICHE
 function openContent(id) {
   selectedContent = contents.find(item => item.id === id);
+
+  if (!selectedContent && remoteResults) {
+    selectedContent = remoteResults.find(item => item.id === id);
+  }
 
   if (!selectedContent) return;
 
   $("modalTitle").textContent = selectedContent.title;
+
   $("modalCategory").textContent =
     selectedContent.category + " • " + selectedContent.type;
 
@@ -361,27 +417,31 @@ function openContent(id) {
     selectedContent.description;
 
   $("modalCover").textContent = selectedContent.title;
+
   $("modalCover").style.backgroundImage =
-    `linear-gradient(0deg, #13151d, transparent), url("${selectedContent.image}")`;
+    `linear-gradient(0deg,#13151d,transparent),url("${selectedContent.backdrop || selectedContent.image}")`;
 
   const player = $("videoPlayer");
+
   player.pause();
   player.removeAttribute("src");
   player.load();
   player.hidden = true;
 
   $("mediaMessage").textContent =
-    "La vidéo et le téléchargement seront disponibles lorsque le contenu sera ajouté par l'administrateur.";
+    "Les informations proviennent de TMDB. Aucune vidéo complète n'est fournie par TMDB.";
 
   $("movieModal").classList.add("show");
   document.body.style.overflow = "hidden";
 }
 
+// FERMER FICHE
 function closeModal() {
   $("movieModal").classList.remove("show");
   document.body.style.overflow = "";
 
   const player = $("videoPlayer");
+
   player.pause();
   player.removeAttribute("src");
   player.load();
@@ -400,57 +460,42 @@ $("movieModal").addEventListener("click", event => {
 $("watchBtn").addEventListener("click", () => {
   if (!selectedContent) return;
 
-  if (!selectedContent.video) {
-    $("mediaMessage").textContent =
-      "Ce contenu est une démonstration. Aucune vidéo n'a encore été ajoutée.";
-    return;
-  }
-
-  const player = $("videoPlayer");
-  player.src = selectedContent.video;
-  player.hidden = false;
-
-  player.play().catch(() => {
-    $("mediaMessage").textContent =
-      "La lecture n'a pas pu démarrer. Vérifie la source vidéo.";
-  });
+  showToast(
+    "Aucune source vidéo autorisée n'est configurée pour ce titre."
+  );
 });
 
 // TELECHARGEMENT
 $("downloadBtn").addEventListener("click", () => {
   if (!selectedContent) return;
 
-  if (!selectedContent.download) {
-    $("mediaMessage").textContent =
-      "Aucun fichier de téléchargement autorisé n'est disponible.";
-    return;
-  }
-
-  const link = document.createElement("a");
-  link.href = selectedContent.download;
-  link.download = "";
-  link.rel = "noopener";
-  link.target = "_blank";
-
-  document.body.appendChild(link);
-  link.click();
-  link.remove();
+  showToast(
+    "Aucun fichier vidéo autorisé n'est disponible."
+  );
 });
 
 // BANNIERE PRINCIPALE
 function openHeroContent() {
-  openContent(1);
+  const item =
+    contents.find(content => content.trending) ||
+    contents[0];
+
+  if (item) {
+    openContent(item.id);
+  } else {
+    showToast("Le catalogue est encore en chargement.");
+  }
 }
 
 $("heroWatch").addEventListener("click", openHeroContent);
 $("heroDetails").addEventListener("click", openHeroContent);
 
-// PROFIL DEMO
+// PROFIL
 $("profileBtn").addEventListener("click", () => {
   showToast("Espace membre : prochaine étape du projet.");
 });
 
-// FERMETURE AVEC ECHAP
+// FERMETURE AVEC ESCAPE
 document.addEventListener("keydown", event => {
   if (event.key === "Escape") {
     closeModal();
@@ -459,5 +504,5 @@ document.addEventListener("keydown", event => {
   }
 });
 
-// INITIALISATION
-renderAll();
+// DEMARRAGE
+loadCatalogue();
