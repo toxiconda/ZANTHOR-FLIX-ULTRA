@@ -5,188 +5,1058 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#08090d">
-  <meta name="description" content="ZANTHOR FLIX ULTRA - Découvrez votre univers cinéma.">
-  <title>ZANTHOR FLIX ULTRA</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+
+  <title>ZANTHOR FLIX ULTRA | Cinema Experience</title>
+
+  <meta name="description" content="Découvrez les films, séries et animes sur ZANTHOR FLIX ULTRA.">
+  <link rel="icon" href="assets/logo.png">
+
+  <style>
+    :root {
+      --bg: #08090d;
+      --panel: #11131a;
+      --panel2: #191c25;
+      --red: #e50925;
+      --red2: #ff3049;
+      --white: #ffffff;
+      --muted: #9296a3;
+      --border: rgba(255,255,255,.09);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--white);
+      font-family: Arial, Helvetica, sans-serif;
+      overflow-x: hidden;
+    }
+
+    button, input {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1450px, 94%);
+      margin: auto;
+    }
+
+    /* HEADER */
+
+    header {
+      height: 76px;
+      background: rgba(8,9,13,.96);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(15px);
+    }
+
+    .header-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .brand img {
+      width: 43px;
+      height: 43px;
+      object-fit: contain;
+    }
+
+    .brand-name {
+      font-size: 19px;
+      font-weight: 900;
+      letter-spacing: 1px;
+    }
+
+    .brand-name span {
+      color: var(--red);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 27px;
+    }
+
+    .nav-link {
+      color: #c5c7cf;
+      font-size: 13px;
+      font-weight: 700;
+      transition: .2s;
+    }
+
+    .nav-link:hover {
+      color: var(--red2);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .icon-btn {
+      width: 42px;
+      height: 42px;
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      background: var(--panel);
+      color: white;
+      font-size: 18px;
+    }
+
+    .icon-btn:hover {
+      background: var(--red);
+    }
+
+    .menu-btn {
+      display: none;
+    }
+
+    /* SEARCH */
+
+    .search-panel {
+      display: none;
+      background: #11131a;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .search-panel.show {
+      display: block;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #20232d;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 5px 12px;
+    }
+
+    .search-box input {
+      width: 100%;
+      background: transparent;
+      border: none;
+      outline: none;
+      padding: 12px 5px;
+      color: white;
+    }
+
+    .search-box button {
+      background: transparent;
+      color: white;
+      border: none;
+      padding: 8px;
+    }
+
+    /* HERO */
+
+    .hero {
+      min-height: 560px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background:
+        linear-gradient(90deg,#08090d 0%,rgba(8,9,13,.94) 30%,rgba(8,9,13,.25) 100%),
+        linear-gradient(0deg,#08090d 0%,transparent 50%),
+        url("https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=1800")
+        center/cover no-repeat;
+    }
+
+    .hero-content {
+      width: min(650px, 95%);
+      padding: 65px 0;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--red2);
+      font-weight: 900;
+      font-size: 12px;
+      letter-spacing: 3px;
+      margin-bottom: 22px;
+    }
+
+    .hero-label::before {
+      content: "";
+      width: 25px;
+      height: 2px;
+      background: var(--red);
+    }
+
+    .hero h1 {
+      font-size: clamp(42px,7vw,78px);
+      line-height: .98;
+      font-weight: 1000;
+      letter-spacing: -3px;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 span {
+      color: var(--red);
+    }
+
+    .hero-description {
+      color: #c3c5ce;
+      font-size: 15px;
+      line-height: 1.8;
+      max-width: 520px;
+      margin-bottom: 28px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .primary-btn, .secondary-btn {
+      border: none;
+      padding: 14px 23px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      transition: .2s;
+    }
+
+    .primary-btn {
+      background: var(--red);
+      color: white;
+    }
+
+    .primary-btn:hover {
+      background: var(--red2);
+      transform: translateY(-2px);
+    }
+
+    .secondary-btn {
+      background: rgba(255,255,255,.12);
+      color: white;
+      border: 1px solid var(--border);
+    }
+
+    .secondary-btn:hover {
+      background: white;
+      color: black;
+    }
+
+    /* SECTIONS */
+
+    .section {
+      padding: 32px 0 12px;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    .section-title {
+      font-size: 21px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .section-title::before {
+      content: "";
+      height: 23px;
+      width: 4px;
+      background: var(--red);
+      border-radius: 5px;
+    }
+
+    .carousel-controls {
+      display: flex;
+      gap: 8px;
+    }
+
+    .arrow-btn {
+      width: 35px;
+      height: 35px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: white;
+    }
+
+    .arrow-btn:hover {
+      background: var(--red);
+    }
+
+    /* MOVIE CARDS */
+
+    .movie-row {
+      display: flex;
+      gap: 17px;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      padding: 5px 2px 20px;
+      scrollbar-width: none;
+    }
+
+    .movie-row::-webkit-scrollbar {
+      display: none;
+    }
+
+    .movie-card {
+      min-width: 175px;
+      max-width: 175px;
+      cursor: pointer;
+      transition: .25s;
+    }
+
+    .movie-card:hover {
+      transform: translateY(-6px);
+    }
+
+    .poster {
+      position: relative;
+      height: 250px;
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--panel2);
+    }
+
+    .poster-art {
+      width: 100%;
+      height: 100%;
+      background-size: cover;
+      background-position: center;
+      transition: .4s;
+    }
+
+    .movie-card:hover .poster-art {
+      transform: scale(1.07);
+    }
+
+    .poster::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(0deg,rgba(0,0,0,.9),transparent 60%);
+      pointer-events: none;
+    }
+
+    .poster-tag {
+      position: absolute;
+      top: 10px;
+      left: 9px;
+      z-index: 2;
+      background: var(--red);
+      padding: 5px 8px;
+      border-radius: 4px;
+      font-size: 9px;
+      font-weight: 900;
+    }
+
+    .poster-play {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%,-50%);
+      background: var(--red);
+      width: 43px;
+      height: 43px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      opacity: 0;
+      z-index: 3;
+      transition: .2s;
+    }
+
+    .movie-card:hover .poster-play {
+      opacity: 1;
+    }
+
+    .poster-title {
+      position: absolute;
+      bottom: 13px;
+      left: 10px;
+      right: 10px;
+      z-index: 2;
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    .movie-info {
+      padding-top: 11px;
+    }
+
+    .movie-info h3 {
+      font-size: 13px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-bottom: 6px;
+    }
+
+    .movie-rating {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    /* CATALOGUE */
+
+    .catalog-section {
+      padding: 55px 0;
+    }
+
+    .catalog-filters {
+      display: flex;
+      gap: 9px;
+      flex-wrap: wrap;
+      margin: 20px 0 25px;
+    }
+
+    .filter {
+      padding: 9px 16px;
+      border-radius: 30px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      color: #c2c4ce;
+      font-size: 12px;
+      font-weight: 800;
+      transition: .2s;
+    }
+
+    .filter:hover, .filter.active {
+      background: var(--red);
+      color: white;
+      border-color: var(--red);
+    }
+
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(5,minmax(0,1fr));
+      gap: 25px 17px;
+    }
+
+    .catalog-grid .movie-card {
+      min-width: 0;
+      max-width: none;
+      width: 100%;
+    }
+
+    .catalog-grid .poster {
+      height: auto;
+      aspect-ratio: 2 / 3;
+    }
+
+    .empty-state {
+      color: var(--muted);
+      text-align: center;
+      padding: 40px 10px;
+    }
+
+    /* MODAL */
+
+    .movie-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 500;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 15px;
+      background: rgba(0,0,0,.85);
+      backdrop-filter: blur(8px);
+    }
+
+    .movie-modal.show {
+      display: flex;
+    }
+
+    .modal-content {
+      width: min(850px,100%);
+      max-height: 92vh;
+      overflow-y: auto;
+      background: #141720;
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 13px;
+      right: 13px;
+      width: 39px;
+      height: 39px;
+      z-index: 5;
+      border-radius: 50%;
+      background: rgba(0,0,0,.7);
+      border: 1px solid var(--border);
+      color: white;
+      font-size: 20px;
+    }
+
+    .modal-cover {
+      height: 300px;
+      background-size: cover;
+      background-position: center;
+      background-color: #20232d;
+      display: flex;
+      align-items: end;
+      padding: 25px;
+      font-size: 25px;
+      font-weight: 900;
+    }
+
+    .modal-body {
+      padding: 25px;
+    }
+
+    .modal-body h2 {
+      font-size: 27px;
+      margin-bottom: 12px;
+    }
+
+    .modal-category {
+      color: var(--red2);
+      font-size: 12px;
+      font-weight: 900;
+      margin-bottom: 12px;
+    }
+
+    .modal-meta {
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 20px;
+    }
+
+    .modal-description {
+      color: #c7c9d2;
+      font-size: 14px;
+      line-height: 1.8;
+      margin-bottom: 22px;
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .modal-actions button {
+      flex: 1;
+      min-width: 140px;
+      justify-content: center;
+    }
+
+    .video-player {
+      width: 100%;
+      max-height: 400px;
+      background: black;
+      margin-top: 20px;
+    }
+
+    .media-message {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.7;
+      margin-top: 17px;
+    }
+
+    /* FOOTER */
+
+    footer {
+      margin-top: 35px;
+      padding: 35px 0;
+      background: #101117;
+      border-top: 1px solid var(--border);
+    }
+
+    .footer-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-text {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.8;
+    }
+
+    .footer-brand {
+      font-weight: 900;
+      font-size: 17px;
+    }
+
+    .footer-brand span {
+      color: var(--red);
+    }
+
+    /* TOAST */
+
+    .toast {
+      position: fixed;
+      bottom: 25px;
+      left: 50%;
+      transform: translate(-50%,100px);
+      background: #20232d;
+      color: white;
+      border: 1px solid var(--border);
+      padding: 13px 20px;
+      border-radius: 9px;
+      z-index: 1000;
+      font-size: 13px;
+      opacity: 0;
+      transition: .3s;
+      max-width: 90%;
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%,0);
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width:1000px) {
+      .catalog-grid {
+        grid-template-columns: repeat(4,minmax(0,1fr));
+      }
+
+      nav {
+        gap: 15px;
+      }
+    }
+
+    @media(max-width:700px) {
+      header {
+        height: 65px;
+      }
+
+      .brand img {
+        width: 37px;
+        height: 37px;
+      }
+
+      .brand-name {
+        font-size: 16px;
+      }
+
+      .menu-btn {
+        display: block;
+      }
+
+      nav {
+        display: none;
+        position: absolute;
+        top: 65px;
+        left: 0;
+        right: 0;
+        background: #11131a;
+        padding: 20px 5%;
+        flex-direction: column;
+        align-items: flex-start;
+        border-bottom: 1px solid var(--border);
+      }
+
+      nav.show {
+        display: flex;
+      }
+
+      .hero {
+        min-height: 490px;
+        background-position: 60% center;
+      }
+
+      .hero h1 {
+        font-size: 48px;
+      }
+
+      .hero-description {
+        font-size: 13px;
+      }
+
+      .section-title {
+        font-size: 18px;
+      }
+
+      .movie-card {
+        min-width: 145px;
+        max-width: 145px;
+      }
+
+      .poster {
+        height: 215px;
+      }
+
+      .catalog-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+        gap: 22px 12px;
+      }
+
+      .catalog-grid .movie-card {
+        min-width: 0;
+      }
+
+      .modal-cover {
+        height: 210px;
+      }
+
+      .modal-body {
+        padding: 18px;
+      }
+
+      .modal-body h2 {
+        font-size: 22px;
+      }
+    }
+
+    @media(max-width:380px) {
+      .header-actions {
+        gap: 5px;
+      }
+
+      .icon-btn {
+        width: 37px;
+        height: 37px;
+      }
+
+      .brand-name {
+        font-size: 13px;
+      }
+
+      .hero h1 {
+        font-size: 40px;
+      }
+    }
+  </style>
 </head>
+
 <body>
 
-<header class="header">
-  <a href="#home" class="brand">
-  <img src="assets/logo.png" alt="ZANTHOR FLIX ULTRA">
-</a>
+  <!-- HEADER -->
+  <header>
+    <div class="container header-inner">
 
-  <button class="mobile-menu" id="menuBtn" aria-label="Ouvrir le menu">☰</button>
+      <a href="#" class="brand">
+        <img src="assets/logo.png" alt="ZANTHOR FLIX logo"
+             onerror="this.style.display='none'">
+        <div class="brand-name">ZANTHOR <span>FLIX</span></div>
+      </a>
 
-  <nav class="navigation" id="navigation">
-    <a href="#home" class="nav-link active">Accueil</a>
-    <a href="#trending" class="nav-link">Tendances</a>
-    <a href="#movies" class="nav-link">Films</a>
-    <a href="#series" class="nav-link">Séries</a>
-    <a href="#anime" class="nav-link">Anime</a>
-  </nav>
+      <nav id="navigation">
+        <a href="#" class="nav-link">ACCUEIL</a>
+        <a href="#trending" class="nav-link">TENDANCES</a>
+        <a href="#movies" class="nav-link">FILMS</a>
+        <a href="#series" class="nav-link">SÉRIES</a>
+        <a href="#anime" class="nav-link">ANIME</a>
+        <a href="#allContent" class="nav-link">CATALOGUE</a>
+      </nav>
 
-  <div class="header-actions">
-    <button class="icon-button" id="searchToggle" aria-label="Rechercher">⌕</button>
-    <button class="profile-button" id="profileBtn">ZF</button>
+      <div class="header-actions">
+        <button class="icon-btn" id="searchToggle"
+                aria-label="Rechercher">⌕</button>
+
+        <button class="icon-btn" id="profileBtn"
+                aria-label="Profil">♙</button>
+
+        <button class="icon-btn menu-btn" id="menuBtn"
+                aria-label="Menu">☰</button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- SEARCH -->
+  <div class="search-panel" id="searchPanel">
+    <div class="container">
+      <div class="search-box">
+        <span>⌕</span>
+        <input type="search" id="searchInput"
+               placeholder="Rechercher un film, une série, un anime...">
+        <button id="clearSearch" aria-label="Effacer">✕</button>
+      </div>
+    </div>
   </div>
-</header>
 
-<div class="search-panel" id="searchPanel">
-  <input type="search" id="searchInput" placeholder="Rechercher un film, une série, un anime...">
-  <button id="clearSearch">✕</button>
-</div>
+  <!-- HERO -->
+  <main>
 
-<main>
-  <section class="hero" id="home">
-    <div class="hero-image"></div>
-    <div class="hero-shade"></div>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-content">
 
-    <div class="hero-content">
-      <div class="hero-label">
-        <span class="live-dot"></span>
-        ZANTHOR ORIGINAL
+          <div class="hero-label">CINEMA EXPERIENCE</div>
+
+          <h1>ZANTHOR<br><span>FLIX ULTRA</span></h1>
+
+          <p class="hero-description">
+            Entrez dans un univers cinématographique.
+            Découvrez les films, séries et animes les plus
+            populaires du moment.
+          </p>
+
+          <div class="hero-buttons">
+            <button class="primary-btn" id="heroWatch">
+              ▶ EXPLORER
+            </button>
+
+            <button class="secondary-btn" id="heroDetails">
+              ⓘ DÉCOUVRIR
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- TRENDING -->
+    <section class="section container" id="trending">
+
+      <div class="section-heading">
+        <h2 class="section-title">TENDANCES</h2>
+
+        <div class="carousel-controls">
+          <button class="arrow-btn"
+                  data-scroll="trendingRow"
+                  data-direction="-1">‹</button>
+
+          <button class="arrow-btn"
+                  data-scroll="trendingRow"
+                  data-direction="1">›</button>
+        </div>
       </div>
 
-      <h1>THE LAST<br><span>EMPIRE</span></h1>
+      <div class="movie-row" id="trendingRow"></div>
+    </section>
 
-      <div class="hero-meta">
-        <span>2026</span>
-        <span class="meta-divider"></span>
-        <span>Action</span>
-        <span class="meta-divider"></span>
-        <span>2h 08min</span>
-        <span class="quality">4K</span>
+    <!-- MOVIES -->
+    <section class="section container" id="movies">
+
+      <div class="section-heading">
+        <h2 class="section-title">FILMS POPULAIRES</h2>
+
+        <div class="carousel-controls">
+          <button class="arrow-btn"
+                  data-scroll="moviesRow"
+                  data-direction="-1">‹</button>
+
+          <button class="arrow-btn"
+                  data-scroll="moviesRow"
+                  data-direction="1">›</button>
+        </div>
       </div>
 
-      <p class="hero-description">
-        Dans un monde où les royaumes disparaissent,
-        un jeune héros doit découvrir le secret qui
-        pourrait changer le destin de l'humanité.
+      <div class="movie-row" id="moviesRow"></div>
+    </section>
+
+    <!-- SERIES -->
+    <section class="section container" id="series">
+
+      <div class="section-heading">
+        <h2 class="section-title">SÉRIES POPULAIRES</h2>
+
+        <div class="carousel-controls">
+          <button class="arrow-btn"
+                  data-scroll="seriesRow"
+                  data-direction="-1">‹</button>
+
+          <button class="arrow-btn"
+                  data-scroll="seriesRow"
+                  data-direction="1">›</button>
+        </div>
+      </div>
+
+      <div class="movie-row" id="seriesRow"></div>
+    </section>
+
+    <!-- ANIME -->
+    <section class="section container" id="anime">
+
+      <div class="section-heading">
+        <h2 class="section-title">UNIVERS ANIME</h2>
+
+        <div class="carousel-controls">
+          <button class="arrow-btn"
+                  data-scroll="animeRow"
+                  data-direction="-1">‹</button>
+
+          <button class="arrow-btn"
+                  data-scroll="animeRow"
+                  data-direction="1">›</button>
+        </div>
+      </div>
+
+      <div class="movie-row" id="animeRow"></div>
+    </section>
+
+    <!-- CATALOGUE -->
+    <section class="catalog-section container" id="allContent">
+
+      <div class="section-heading">
+        <h2 class="section-title">EXPLORER LE CATALOGUE</h2>
+      </div>
+
+      <div class="catalog-filters">
+
+        <button class="filter active" data-filter="Tous">TOUS</button>
+
+        <button class="filter" data-filter="Film">FILMS</button>
+
+        <button class="filter" data-filter="Série">SÉRIES</button>
+
+        <button class="filter" data-filter="Anime">ANIME</button>
+
+        <button class="filter" data-filter="Action">ACTION</button>
+
+        <button class="filter" data-filter="Aventure">AVENTURE</button>
+
+        <button class="filter" data-filter="Drame">DRAME</button>
+
+        <button class="filter" data-filter="Science-fiction">SCI-FI</button>
+
+        <button class="filter" data-filter="Comédie">COMÉDIE</button>
+
+        <button class="filter" data-filter="Horreur">HORREUR</button>
+
+      </div>
+
+      <div class="catalog-grid" id="catalogGrid"></div>
+
+      <div class="empty-state" id="emptyState" hidden>
+        Aucun contenu trouvé.
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- MODAL -->
+  <div class="movie-modal" id="movieModal">
+
+    <div class="modal-content">
+
+      <button class="modal-close" id="modalClose"
+              aria-label="Fermer">✕</button>
+
+      <div class="modal-cover" id="modalCover">
+        ZANTHOR FLIX
+      </div>
+
+      <div class="modal-body">
+
+        <h2 id="modalTitle">Titre du contenu</h2>
+
+        <div class="modal-category" id="modalCategory">
+          FILM
+        </div>
+
+        <div class="modal-meta" id="modalMeta">
+          Informations
+        </div>
+
+        <p class="modal-description" id="modalDescription">
+          Description du contenu.
+        </p>
+
+        <div class="modal-actions">
+
+          <button class="primary-btn" id="watchBtn">
+            ▶ REGARDER
+          </button>
+
+          <button class="secondary-btn" id="downloadBtn">
+            ↓ TÉLÉCHARGER
+          </button>
+
+        </div>
+
+        <video class="video-player" id="videoPlayer"
+               controls playsinline hidden></video>
+
+        <p class="media-message" id="mediaMessage">
+          Les informations sont fournies par TMDB.
+        </p>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container footer-content">
+
+      <div>
+        <div class="footer-brand">
+          ZANTHOR <span>FLIX ULTRA</span>
+        </div>
+
+        <p class="footer-text">
+          Votre univers cinématographique.
+          <br>
+          Films • Séries • Anime
+        </p>
+      </div>
+
+      <p class="footer-text">
+        © 2026 ZANTHOR FLIX ULTRA.
+        <br>
+        Informations de catalogue fournies par TMDB.
+        Non approuvé ni certifié par TMDB.
       </p>
 
-      <div class="hero-buttons">
-        <button class="btn-primary" id="heroWatch">▶ REGARDER</button>
-        <button class="btn-secondary" id="heroDetails">ⓘ PLUS D'INFOS</button>
-      </div>
-
-      <div class="hero-indicators">
-        <span class="indicator active"></span>
-        <span class="indicator"></span>
-        <span class="indicator"></span>
-        <span class="indicator"></span>
-      </div>
     </div>
+  </footer>
 
-    <div class="hero-side-label">ZANTHOR FLIX ORIGINAL</div>
-  </section>
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
 
-  <section class="welcome-strip">
-    <div>
-      <span class="eyebrow">LE CINÉMA COMMENCE ICI</span>
-      <h2>UN AUTRE MONDE. <span>UNE AUTRE EXPÉRIENCE.</span></h2>
-    </div>
-    <div class="strip-mark">ZF / 001</div>
-  </section>
+  <!-- JAVASCRIPT -->
+  <script src="script.js" defer></script>
 
-  <section class="content-section" id="trending">
-    <div class="section-header">
-      <div>
-        <span class="eyebrow">CE QUI FAIT LE BUZZ</span>
-        <h2>À LA UNE <span>DU MOMENT</span></h2>
-      </div>
-      <div class="row-controls">
-        <button class="arrow-btn" data-scroll="trendingRow" data-direction="-1">‹</button>
-        <button class="arrow-btn" data-scroll="trendingRow" data-direction="1">›</button>
-      </div>
-    </div>
-    <div class="movie-row" id="trendingRow"></div>
-  </section>
-
-  <section class="content-section" id="movies">
-    <div class="section-header">
-      <div>
-        <span class="eyebrow">NOTRE SÉLECTION</span>
-        <h2>GRANDS <span>FILMS</span></h2>
-      </div>
-      <a href="#allContent" class="view-all">TOUT VOIR ↗</a>
-    </div>
-    <div class="movie-row" id="moviesRow"></div>
-  </section>
-
-  <section class="content-section" id="series">
-    <div class="section-header">
-      <div>
-        <span class="eyebrow">À SUIVRE ABSOLUMENT</span>
-        <h2>SÉRIES <span>EXCLUSIVES</span></h2>
-      </div>
-    </div>
-    <div class="movie-row" id="seriesRow"></div>
-  </section>
-
-  <section class="content-section" id="anime">
-    <div class="section-header">
-      <div>
-        <span class="eyebrow">UNIVERS ANIMÉ</span>
-        <h2>ANIME <span>WORLD</span></h2>
-      </div>
-    </div>
-    <div class="movie-row" id="animeRow"></div>
-  </section>
-
-  <section class="all-content content-section" id="allContent">
-    <div class="section-header">
-      <div>
-        <span class="eyebrow">EXPLOREZ LE CATALOGUE</span>
-        <h2>TOUT LE <span>CONTENU</span></h2>
-      </div>
-    </div>
-
-    <div class="filter-list" id="filters">
-      <button class="filter active" data-filter="Tous">Tous</button>
-      <button class="filter" data-filter="Action">Action</button>
-      <button class="filter" data-filter="Drame">Drame</button>
-      <button class="filter" data-filter="Science-fiction">Sci-Fi</button>
-      <button class="filter" data-filter="Série">Séries</button>
-      <button class="filter" data-filter="Anime">Anime</button>
-    </div>
-
-    <div class="catalog-grid" id="catalogGrid"></div>
-    <p class="empty-state" id="emptyState" hidden>Aucun contenu trouvé.</p>
-  </section>
-</main>
-
-<section class="movie-modal" id="movieModal">
-  <div class="modal-box">
-    <button class="modal-close" id="modalClose">✕</button>
-    <div class="modal-cover" id="modalCover"></div>
-    <div class="modal-body">
-      <span class="eyebrow" id="modalCategory"></span>
-      <h2 id="modalTitle"></h2>
-      <div class="modal-meta" id="modalMeta"></div>
-      <p id="modalDescription"></p>
-      <div class="modal-actions">
-        <button class="btn-primary" id="watchBtn">▶ REGARDER</button>
-        <button class="btn-secondary" id="downloadBtn">↓ TÉLÉCHARGER</button>
-      </div>
-      <p class="media-message" id="mediaMessage"></p>
-      <video id="videoPlayer" controls playsinline hidden></video>
-    </div>
-  </div>
-</section>
-
-<footer class="footer">
-  <a href="#" class="brand">ZANTHOR<span>FLIX</span><small>ULTRA CINEMA</small></a>
-  <p>LE CINÉMA, SANS LIMITES.</p>
-  <div class="footer-line"></div>
-  <p class="footer-copy">© 2026 ZANTHOR FLIX. Tous droits réservés.</p>
-</footer>
-
-<div class="toast" id="toast"></div>
-
-<script src="script.js"></script>
 </body>
 </html>
