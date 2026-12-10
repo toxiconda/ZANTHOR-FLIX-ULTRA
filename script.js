@@ -358,55 +358,57 @@ function showDirectVideo(url) {
   elements.status.textContent = "Lecture vidéo";
 }
 
+
 async function playTrailer(item) {
   if (!openPlayerScreen(item)) return;
 
   const elements = getPlayerElements();
-  const endpointType = item.type === "Série" ? "tv" : "movie";
 
   try {
+    elements.status.textContent =
+      "Recherche de vidéos sur Internet Archive...";
+
     const data = await apiRequest(
-      `/api/${endpointType}/${item.id}/videos`
+      `/api/archive/search?q=${encodeURIComponent(item.title)}`
     );
 
-    // Vérifier que l'utilisateur n'a pas déjà quitté le lecteur.
     if (!state.playerOpen || state.selected?.id !== item.id) return;
 
-    const videos = data.results || [];
+    const results = data.results || [];
 
-    const trailer =
-      videos.find(video =>
-        video.site === "YouTube" &&
-        video.type === "Trailer" &&
-        video.official
-      ) ||
-      videos.find(video =>
-        video.site === "YouTube" &&
-        video.type === "Trailer"
-      ) ||
-      videos.find(video =>
-        video.site === "YouTube" &&
-        video.type === "Teaser"
-      );
+    if (!results.length) {
+      elements.status.textContent =
+        "Aucune vidéo avec une licence compatible trouvée pour ce titre.";
 
-    if (trailer?.key) {
-      showYouTubeTrailer(trailer.key);
+      toast("Aucune vidéo disponible.");
       return;
     }
 
-    elements.status.textContent =
-      "Aucune bande-annonce officielle disponible pour ce titre.";
+    const video = results.find(item =>
+      item.videoUrl &&
+      item.videoUrl.startsWith("https://archive.org/download/")
+    );
 
-    toast("Aucune bande-annonce disponible.");
+    if (!video) {
+      elements.status.textContent =
+        "Aucun fichier vidéo compatible trouvé.";
+      return;
+    }
+
+    showDirectVideo(video.videoUrl);
+
+    elements.status.textContent =
+      `Source : Internet Archive • ${video.title} • Licence : ${video.license || "À vérifier"}`;
+
+    console.log("Vidéo trouvée :", video);
+
   } catch (error) {
-    console.error("Erreur vidéo :", error);
-
-    if (!state.playerOpen) return;
+    console.error("Erreur Internet Archive :", error);
 
     elements.status.textContent =
-      "Impossible de récupérer la vidéo. Vérifiez la connexion au serveur.";
+      "Impossible de récupérer les vidéos. Réessayez.";
 
-    toast("Lecteur vidéo indisponible.");
+    toast("Erreur de connexion Internet Archive.");
   }
 }
 
