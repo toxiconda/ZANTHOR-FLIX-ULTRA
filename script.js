@@ -1,3 +1,4 @@
+
 const API_BASE = "https://zanthor-flix-server.onrender.com";
 const IMAGE_BASE = "https://image.tmdb.org/t/p/w500";
 const BACKDROP_BASE = "https://image.tmdb.org/t/p/w1280";
@@ -7,11 +8,13 @@ const state = {
   filtered: [],
   selected: null,
   currentFilter: "Tous",
-  searchTimer: null
+  searchTimer: null,
+  searchRequest: 0,
+  playerOpen: false
 };
 
-const $ = (selector) => document.querySelector(selector);
-const $$ = (selector) => [...document.querySelectorAll(selector)];
+const $ = selector => document.querySelector(selector);
+const $$ = selector => [...document.querySelectorAll(selector)];
 
 function escapeHTML(value = "") {
   return String(value).replace(/[&<>"']/g, char => ({
@@ -63,20 +66,15 @@ function formatContent(item, forcedType = null) {
     title: item.title || item.name || "Sans titre",
     originalTitle: item.original_title || item.original_name || "",
     description: item.overview || "Aucune description disponible.",
-    poster: item.poster_path
-      ? IMAGE_BASE + item.poster_path
-      : "",
-    backdrop: item.backdrop_path
-      ? BACKDROP_BASE + item.backdrop_path
-      : "",
+    poster: item.poster_path ? IMAGE_BASE + item.poster_path : "",
+    backdrop: item.backdrop_path ? BACKDROP_BASE + item.backdrop_path : "",
     date: item.release_date || item.first_air_date || "",
     year: (item.release_date || item.first_air_date || "").slice(0, 4),
     rating: Number(item.vote_average || 0).toFixed(1),
     language: item.original_language || "",
     genres,
     popularity: item.popularity || 0,
-    isAnime: genres.includes(16) &&
-      item.original_language === "ja"
+    isAnime: genres.includes(16) && item.original_language === "ja"
   };
 }
 
@@ -95,9 +93,7 @@ function uniqueContents(items) {
 
 function cardHTML(item) {
   const title = escapeHTML(item.title);
-  const poster = item.poster
-    ? escapeHTML(item.poster)
-    : "";
+  const poster = item.poster ? escapeHTML(item.poster) : "";
 
   return `
     <article class="media-card"
@@ -157,18 +153,15 @@ function matchesFilter(item, filter) {
     return item.type === filter;
   }
 
-  if (filter === "Anime") {
-    return item.isAnime;
-  }
+  if (filter === "Anime") return item.isAnime;
 
   const genreMap = {
-    "Action": 28,
-    "Aventure": 12,
-    "Drame": 18,
+    Action: 28,
+    Aventure: 12,
+    Drame: 18,
     "Science-fiction": 878,
-    "Comédie": 35,
-    "Horreur": 27,
-    "Animation": 16
+    Comédie: 35,
+    Horreur: 27
   };
 
   const genreId = genreMap[filter];
@@ -194,6 +187,8 @@ function applyFilter(filter) {
   });
 }
 
+/* OUVRIR LES DETAILS */
+
 function openContent(item) {
   if (!item) return;
 
@@ -218,9 +213,7 @@ function openContent(item) {
       `${item.year || "Date inconnue"} • ★ ${item.rating}`;
   }
 
-  if (description) {
-    description.textContent = item.description;
-  }
+  if (description) description.textContent = item.description;
 
   if (cover) {
     cover.src = item.backdrop || item.poster || "";
@@ -228,15 +221,15 @@ function openContent(item) {
   }
 
   if (player) {
-    player.pause?.();
+    player.pause();
     player.removeAttribute("src");
-    player.load?.();
-    player.style.display = "none";
+    player.load();
+    player.hidden = true;
   }
 
   if (message) {
     message.textContent =
-      "La bande-annonce ou le lecteur vidéo n'est pas encore disponible pour ce titre.";
+      "Cliquez sur REGARDER pour rechercher une bande-annonce officielle.";
     message.style.display = "block";
   }
 
@@ -250,9 +243,9 @@ function closeModal() {
   const player = $("#videoPlayer");
 
   if (player) {
-    player.pause?.();
+    player.pause();
     player.removeAttribute("src");
-    player.load?.();
+    player.load();
   }
 
   if (modal) {
@@ -262,6 +255,202 @@ function closeModal() {
 
   document.body.classList.remove("modal-open");
 }
+
+/* LECTEUR VIDEO */
+
+function getPlayerElements() {
+  return {
+    screen: $("#playerScreen"),
+    video: $("#playerVideo"),
+    title: $("#playerTitle"),
+    status: $("#playerStatus")
+  };
+}
+
+function openPlayerScreen(item) {
+  const elements = getPlayerElements();
+
+  if (!elements.screen || !elements.video) {
+    toast("Écran lecteur introuvable. Vérifiez index.html.");
+    return false;
+  }
+
+  state.playerOpen = true;
+
+  closeModal();
+
+  elements.title.textContent = item.title;
+  elements.status.textContent = "Recherche d'une bande-annonce...";
+
+  elements.video.pause();
+  elements.video.removeAttribute("src");
+  elements.video.poster = item.backdrop || item.poster || "";
+  elements.video.load();
+
+  elements.screen.hidden = false;
+  elements.screen.setAttribute("aria-hidden", "false");
+
+  document.body.style.overflow = "hidden";
+
+  return true;
+}
+
+function showYouTubeTrailer(key) {
+  const elements = getPlayerElements();
+
+  if (!elements.screen) return;
+
+  const container = $(".player-video-container");
+  if (!container) return;
+
+  let iframe = $("#youtubeTrailer");
+
+  if (!iframe) {
+    iframe = document.createElement("iframe");
+    iframe.id = "youtubeTrailer";
+    iframe.title = "Bande-annonce officielle";
+    iframe.allow =
+      "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+    iframe.allowFullscreen = true;
+
+    iframe.style.width = "100%";
+    iframe.style.aspectRatio = "16 / 9";
+    iframe.style.display = "block";
+    iframe.style.border = "0";
+
+    container.appendChild(iframe);
+  }
+
+  const video = elements.video;
+  video.pause();
+  video.hidden = true;
+
+  iframe.hidden = false;
+
+  iframe.src =
+    `https://www.youtube-nocookie.com/embed/${encodeURIComponent(key)}?autoplay=1&rel=0`;
+
+  elements.status.textContent =
+    "Bande-annonce officielle • YouTube";
+}
+
+function showDirectVideo(url) {
+  const elements = getPlayerElements();
+
+  if (!elements.video) return;
+
+  const iframe = $("#youtubeTrailer");
+
+  if (iframe) {
+    iframe.src = "";
+    iframe.hidden = true;
+  }
+
+  elements.video.hidden = false;
+  elements.video.src = url;
+  elements.video.load();
+
+  elements.video.play().catch(() => {
+    elements.status.textContent =
+      "Appuyez sur Play pour démarrer la vidéo.";
+  });
+
+  elements.status.textContent = "Lecture vidéo";
+}
+
+async function playTrailer(item) {
+  if (!openPlayerScreen(item)) return;
+
+  const elements = getPlayerElements();
+  const endpointType = item.type === "Série" ? "tv" : "movie";
+
+  try {
+    const data = await apiRequest(
+      `/api/${endpointType}/${item.id}/videos`
+    );
+
+    // Vérifier que l'utilisateur n'a pas déjà quitté le lecteur.
+    if (!state.playerOpen || state.selected?.id !== item.id) return;
+
+    const videos = data.results || [];
+
+    const trailer =
+      videos.find(video =>
+        video.site === "YouTube" &&
+        video.type === "Trailer" &&
+        video.official
+      ) ||
+      videos.find(video =>
+        video.site === "YouTube" &&
+        video.type === "Trailer"
+      ) ||
+      videos.find(video =>
+        video.site === "YouTube" &&
+        video.type === "Teaser"
+      );
+
+    if (trailer?.key) {
+      showYouTubeTrailer(trailer.key);
+      return;
+    }
+
+    elements.status.textContent =
+      "Aucune bande-annonce officielle disponible pour ce titre.";
+
+    toast("Aucune bande-annonce disponible.");
+  } catch (error) {
+    console.error("Erreur vidéo :", error);
+
+    if (!state.playerOpen) return;
+
+    elements.status.textContent =
+      "Impossible de récupérer la vidéo. Vérifiez la connexion au serveur.";
+
+    toast("Lecteur vidéo indisponible.");
+  }
+}
+
+function closePlayerScreen() {
+  const elements = getPlayerElements();
+
+  if (!elements.screen) return;
+
+  if (elements.video) {
+    elements.video.pause();
+    elements.video.removeAttribute("src");
+    elements.video.load();
+  }
+
+  const iframe = $("#youtubeTrailer");
+
+  if (iframe) {
+    iframe.src = "";
+    iframe.hidden = true;
+  }
+
+  elements.screen.hidden = true;
+  elements.screen.setAttribute("aria-hidden", "true");
+
+  document.body.style.overflow = "";
+  document.body.classList.remove("modal-open");
+
+  state.playerOpen = false;
+}
+
+function setupPlayer() {
+  $("#playerBack")?.addEventListener("click", closePlayerScreen);
+
+  $("#watchBtn")?.addEventListener("click", () => {
+    if (!state.selected) {
+      toast("Aucun contenu sélectionné.");
+      return;
+    }
+
+    playTrailer(state.selected);
+  });
+}
+
+/* CARTES */
 
 function findContent(card) {
   return state.contents.find(item =>
@@ -288,6 +477,8 @@ function bindCardEvents() {
   });
 }
 
+/* NAVIGATION */
+
 function setupNavigation() {
   const menu = $("#menuBtn");
   const navigation = $("#navigation");
@@ -307,6 +498,8 @@ function setupNavigation() {
     });
   });
 }
+
+/* RECHERCHE */
 
 function setupSearch() {
   const toggle = $("#searchToggle");
@@ -329,6 +522,7 @@ function setupSearch() {
 
     state.searchTimer = setTimeout(async () => {
       const query = input.value.trim();
+      const requestNumber = ++state.searchRequest;
 
       if (!query) {
         applyFilter(state.currentFilter);
@@ -340,6 +534,8 @@ function setupSearch() {
           `/api/search?q=${encodeURIComponent(query)}`
         );
 
+        if (requestNumber !== state.searchRequest) return;
+
         const results = (data.results || [])
           .filter(item =>
             item.media_type === "movie" ||
@@ -350,9 +546,7 @@ function setupSearch() {
         state.filtered = results;
         renderCatalog(results);
 
-        if (!results.length) {
-          toast("Aucun résultat trouvé.");
-        }
+        if (!results.length) toast("Aucun résultat trouvé.");
       } catch (error) {
         console.error(error);
         toast("La recherche est momentanément indisponible.");
@@ -360,6 +554,8 @@ function setupSearch() {
     }, 450);
   });
 }
+
+/* FILTRES */
 
 function setupFilters() {
   $$(".filter").forEach(button => {
@@ -369,15 +565,15 @@ function setupFilters() {
   });
 }
 
+/* CAROUSELS */
+
 function setupCarousels() {
   $$(".arrow-btn").forEach(button => {
     button.addEventListener("click", () => {
-      const target = $(button.dataset.scroll);
+      const target = $("#" + button.dataset.scroll);
       if (!target) return;
 
-      const direction = button.dataset.direction === "left"
-        ? -1
-        : 1;
+      const direction = button.dataset.direction === "left" ? -1 : 1;
 
       target.scrollBy({
         left: direction * 280,
@@ -387,27 +583,31 @@ function setupCarousels() {
   });
 }
 
+/* MODAL */
+
 function setupModal() {
   $("#modalClose")?.addEventListener("click", closeModal);
 
   $("#movieModal")?.addEventListener("click", event => {
-    if (event.target.id === "movieModal") {
-      closeModal();
-    }
-  });
-
-  document.addEventListener("keydown", event => {
-    if (event.key === "Escape") closeModal();
-  });
-
-  $("#watchBtn")?.addEventListener("click", () => {
-    toast("Lecteur vidéo : source légale non configurée.");
+    if (event.target.id === "movieModal") closeModal();
   });
 
   $("#downloadBtn")?.addEventListener("click", () => {
-    toast("Téléchargement : aucun fichier vidéo disponible.");
+    toast("Aucun fichier téléchargeable autorisé n'est configuré.");
+  });
+
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+      if (state.playerOpen) {
+        closePlayerScreen();
+      } else {
+        closeModal();
+      }
+    }
   });
 }
+
+/* HERO */
 
 function setupHero() {
   $("#heroWatch")?.addEventListener("click", () => {
@@ -425,11 +625,15 @@ function setupHero() {
   });
 }
 
+/* PROFIL */
+
 function setupProfile() {
   $("#profileBtn")?.addEventListener("click", () => {
     toast("Espace profil : bientôt disponible.");
   });
 }
+
+/* CHARGEMENT CATALOGUE */
 
 async function loadCatalogue() {
   try {
@@ -468,9 +672,7 @@ async function loadCatalogue() {
       item.type === "Série"
     );
 
-    const anime = state.contents.filter(item =>
-      item.isAnime
-    );
+    const anime = state.contents.filter(item => item.isAnime);
 
     renderRow("#trendingRow", trendingItems);
     renderRow("#moviesRow", allMovies);
@@ -483,9 +685,10 @@ async function loadCatalogue() {
   } catch (error) {
     console.error("Erreur catalogue :", error);
 
-    toast("Impossible de charger le catalogue. Réessayez dans quelques instants.");
+    toast("Impossible de charger le catalogue. Réessayez.");
 
     const empty = $("#emptyState");
+
     if (empty) {
       empty.style.display = "block";
       empty.textContent =
@@ -494,6 +697,8 @@ async function loadCatalogue() {
   }
 }
 
+/* INITIALISATION */
+
 function initialize() {
   bindCardEvents();
   setupNavigation();
@@ -501,6 +706,7 @@ function initialize() {
   setupFilters();
   setupCarousels();
   setupModal();
+  setupPlayer();
   setupHero();
   setupProfile();
 
