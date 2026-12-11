@@ -1135,7 +1135,14 @@ function setupAuth() {
       closeAccountModal();
 
     } catch (error) {
-      console.error("Erreur déconnexion :", error);
+  console.error("GOOGLE AUTH ERROR:", {
+    code: error.code,
+    message: error.message
+  });
+
+  showAuthError(
+    "ERREUR: " + error.code + " — " + error.message
+  );
 
       showAuthError(
         "Impossible de vous déconnecter. Réessayez."
