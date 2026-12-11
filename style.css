@@ -1021,3 +1021,96 @@ footer {
     font-size: 12px;
   }
 }
+
+
+.account-modal[hidden],
+#accountProfile[hidden],
+#authForms[hidden] {
+  display: none !important;
+}
+
+.account-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  background: rgba(0,0,0,.88);
+}
+
+.account-box {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  padding: 30px 22px;
+  background: #101014;
+  color: white;
+  border: 1px solid #292932;
+  border-radius: 16px;
+}
+
+.account-brand {
+  font-weight: 900;
+  letter-spacing: 2px;
+  margin-bottom: 25px;
+}
+
+.account-brand span {
+  color: #e50914;
+}
+
+.account-box h2 {
+  margin-bottom: 8px;
+}
+
+.account-box p {
+  color: #aaa;
+}
+
+.account-box input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 14px;
+  margin: 8px 0;
+  color: white;
+  background: #202027;
+  border: 1px solid #393943;
+  border-radius: 8px;
+}
+
+.account-box button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 12px;
+  border: 0;
+  border-radius: 8px;
+  background: #e50914;
+  color: white;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.account-box #googleAuthBtn {
+  background: #292932;
+}
+
+.account-box #authSwitchBtn {
+  background: transparent;
+  color: #ddd;
+}
+
+.account-close {
+  position: absolute;
+  right: 15px;
+  top: 12px;
+  width: 38px !important;
+  padding: 5px !important;
+  background: transparent !important;
+  font-size: 25px;
+}
+
+#authError {
+  color: #ff5964;
+  font-size: 13px;
+}
