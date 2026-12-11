@@ -1,4 +1,10 @@
 
+/* =====================================================
+   ZANTHOR FLIX ULTRA
+   COMPLETE CINEMATIC DESIGN
+   DARK RED EDITION
+===================================================== */
+
 :root {
   --bg: #08090d;
   --panel: #11131a;
@@ -8,7 +14,12 @@
   --white: #ffffff;
   --muted: #9296a3;
   --border: rgba(255,255,255,.09);
+  --shadow: 0 15px 45px rgba(0,0,0,.45);
 }
+
+/* =====================================================
+   RESET
+===================================================== */
 
 * {
   margin: 0;
@@ -22,17 +33,24 @@ html {
 }
 
 body {
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: hidden;
   background: var(--bg);
   color: var(--white);
   font-family: Arial, Helvetica, sans-serif;
-  overflow-x: hidden;
 }
 
 body.modal-open {
   overflow: hidden;
 }
 
-button, input {
+[hidden] {
+  display: none !important;
+}
+
+button,
+input {
   font: inherit;
 }
 
@@ -46,6 +64,7 @@ a {
 }
 
 img {
+  display: block;
   max-width: 100%;
 }
 
@@ -54,13 +73,16 @@ img {
   margin: 0 auto;
 }
 
-/* ================= HEADER ================= */
+/* =====================================================
+   HEADER
+===================================================== */
 
 .header {
-  height: 76px;
   position: sticky;
   top: 0;
   z-index: 100;
+  width: 100%;
+  height: 76px;
   background: rgba(8,9,13,.97);
   border-bottom: 1px solid var(--border);
   backdrop-filter: blur(18px);
@@ -117,7 +139,9 @@ img {
   color: var(--red2);
 }
 
-/* HEADER BUTTONS */
+/* =====================================================
+   HEADER ACTIONS
+===================================================== */
 
 .header-actions {
   display: flex;
@@ -149,8 +173,6 @@ img {
   border-color: var(--red);
 }
 
-/* PROFILE BUTTON */
-
 #profileBtn {
   display: inline-flex !important;
   align-items: center;
@@ -161,7 +183,6 @@ img {
   max-width: 44px !important;
   height: 44px !important;
   padding: 0 !important;
-  margin: 0;
   overflow: hidden;
   white-space: nowrap;
   border-radius: 50%;
@@ -169,7 +190,6 @@ img {
   background: #111218;
   color: white;
   font-size: 19px;
-  cursor: pointer;
 }
 
 #profileBtn.logged-in {
@@ -177,18 +197,13 @@ img {
   color: var(--red2);
 }
 
-#profileBtn svg {
-  display: block;
-  width: 20px;
-  height: 20px;
-  flex-shrink: 0;
-}
-
 .menu-btn {
   display: none;
 }
 
-/* ================= SEARCH ================= */
+/* =====================================================
+   SEARCH
+===================================================== */
 
 .search-panel {
   display: none;
@@ -213,11 +228,16 @@ img {
 
 .search-box input {
   width: 100%;
+  min-width: 0;
   padding: 12px 5px;
   background: transparent;
   color: white;
   border: none;
   outline: none;
+}
+
+.search-box input::placeholder {
+  color: var(--muted);
 }
 
 .search-box button {
@@ -227,7 +247,9 @@ img {
   border: none;
 }
 
-/* ================= HERO ================= */
+/* =====================================================
+   HERO
+===================================================== */
 
 .hero {
   min-height: 590px;
@@ -312,6 +334,10 @@ img {
   gap: 12px;
 }
 
+/* =====================================================
+   BUTTONS
+===================================================== */
+
 .primary-btn,
 .secondary-btn {
   min-height: 46px;
@@ -348,9 +374,18 @@ img {
   color: black;
 }
 
-/* ================= SECTIONS ================= */
+button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+/* =====================================================
+   SECTIONS
+===================================================== */
 
 .section {
+  width: 100%;
   padding-top: 65px;
   padding-bottom: 10px;
   min-width: 0;
@@ -383,6 +418,10 @@ img {
   color: #858590;
 }
 
+/* =====================================================
+   CAROUSEL CONTROLS
+===================================================== */
+
 .carousel-controls {
   display: flex;
   flex-shrink: 0;
@@ -403,9 +442,12 @@ img {
 
 .arrow-btn:hover {
   background: var(--red);
+  border-color: var(--red);
 }
 
-/* ================= MOVIE ROW ================= */
+/* =====================================================
+   MOVIE ROW
+===================================================== */
 
 .movie-row {
   width: 100%;
@@ -425,6 +467,10 @@ img {
   display: none;
 }
 
+/* =====================================================
+   MEDIA CARDS
+===================================================== */
+
 .media-card {
   flex: 0 0 175px;
   width: 175px;
@@ -441,7 +487,6 @@ img {
 
 .poster-wrap {
   width: 100%;
-  height: auto;
   aspect-ratio: 2 / 3;
   position: relative;
   overflow: hidden;
@@ -539,9 +584,12 @@ img {
   font-size: 11px;
 }
 
-/* ================= CATALOGUE ================= */
+/* =====================================================
+   CATALOGUE
+===================================================== */
 
 .catalog-section {
+  width: 100%;
   padding-top: 85px;
   padding-bottom: 65px;
 }
@@ -589,13 +637,16 @@ img {
   aspect-ratio: 2 / 3;
 }
 
-.empty-state {
+.empty-state,
+.empty-message {
   padding: 45px 10px;
   color: var(--muted);
   text-align: center;
 }
 
-/* ================= MOVIE MODAL ================= */
+/* =====================================================
+   MOVIE MODAL
+===================================================== */
 
 .movie-modal {
   position: fixed;
@@ -610,7 +661,7 @@ img {
 }
 
 .movie-modal.show {
-  display: flex;
+  display: flex !important;
 }
 
 .modal-content {
@@ -621,6 +672,7 @@ img {
   background: #141720;
   border: 1px solid var(--border);
   border-radius: 15px;
+  box-shadow: var(--shadow);
 }
 
 .modal-close {
@@ -663,6 +715,9 @@ img {
 }
 
 .modal-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
   margin-bottom: 20px;
   color: var(--muted);
   font-size: 12px;
@@ -700,7 +755,9 @@ img {
   line-height: 1.7;
 }
 
-/* ================= VIDEO PLAYER ================= */
+/* =====================================================
+   VIDEO PLAYER
+===================================================== */
 
 .player-screen {
   position: fixed;
@@ -732,6 +789,10 @@ img {
   border: 1px solid #393943;
   padding: 12px 18px;
   border-radius: 8px;
+}
+
+.player-back:hover {
+  background: var(--red);
 }
 
 .player-brand {
@@ -781,13 +842,9 @@ img {
   margin-top: 15px;
 }
 
-/* ================= ACCOUNT ================= */
-
-.account-modal[hidden],
-#accountProfile[hidden],
-#authForms[hidden] {
-  display: none !important;
-}
+/* =====================================================
+   ACCOUNT MODAL
+===================================================== */
 
 .account-modal {
   position: fixed;
@@ -797,17 +854,25 @@ img {
   place-items: center;
   padding: 18px;
   background: rgba(0,0,0,.88);
+  backdrop-filter: blur(9px);
+}
+
+.account-modal[hidden] {
+  display: none !important;
 }
 
 .account-box {
   position: relative;
   width: 100%;
   max-width: 420px;
+  max-height: 90vh;
+  overflow-y: auto;
   padding: 30px 22px;
   background: #101014;
   color: white;
   border: 1px solid #292932;
   border-radius: 16px;
+  box-shadow: var(--shadow);
 }
 
 .account-brand {
@@ -826,17 +891,27 @@ img {
 
 .account-box p {
   color: #aaa;
+  line-height: 1.6;
 }
 
 .account-box input {
+  display: block;
   width: 100%;
-  box-sizing: border-box;
   padding: 14px;
   margin: 8px 0;
   color: white;
   background: #202027;
   border: 1px solid #393943;
   border-radius: 8px;
+  outline: none;
+}
+
+.account-box input:focus {
+  border-color: var(--red);
+}
+
+.account-box input::placeholder {
+  color: #8e909a;
 }
 
 .account-box button {
@@ -848,10 +923,19 @@ img {
   background: var(--red);
   color: white;
   font-weight: 800;
+  transition: .2s;
 }
 
-.account-box #googleAuthBtn {
+.account-box button:hover {
+  background: var(--red2);
+}
+
+.account-box #googleLoginBtn {
   background: #292932;
+}
+
+.account-box #googleLoginBtn:hover {
+  background: #3b3b47;
 }
 
 .account-box #authSwitchBtn {
@@ -869,12 +953,31 @@ img {
   font-size: 25px;
 }
 
+#accountProfile[hidden],
+#authForms[hidden] {
+  display: none !important;
+}
+
+#accountUserName {
+  font-size: 19px;
+  font-weight: 900;
+  color: white;
+}
+
+#accountUserEmail {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
 #authError {
+  margin-top: 15px;
   color: #ff5964;
   font-size: 13px;
 }
 
-/* ================= FOOTER ================= */
+/* =====================================================
+   FOOTER
+===================================================== */
 
 footer {
   margin-top: 35px;
@@ -907,7 +1010,9 @@ footer {
   line-height: 1.8;
 }
 
-/* ================= TOAST ================= */
+/* =====================================================
+   TOAST NOTIFICATIONS
+===================================================== */
 
 .toast {
   position: fixed;
@@ -933,9 +1038,47 @@ footer {
   transform: translate(-50%, 0);
 }
 
-/* ================= TABLET ================= */
+/* =====================================================
+   LOADING
+===================================================== */
+
+.loading-message {
+  width: 100%;
+  padding: 30px 15px;
+  color: var(--muted);
+  text-align: center;
+  font-size: 13px;
+}
+
+.loading-message::after {
+  content: "...";
+  animation: loadingDots 1.2s infinite;
+}
+
+@keyframes loadingDots {
+  0% { opacity: .2; }
+  50% { opacity: 1; }
+  100% { opacity: .2; }
+}
+
+/* =====================================================
+   FOCUS ACCESSIBILITY
+===================================================== */
+
+.media-card:focus-visible,
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--red2);
+  outline-offset: 3px;
+}
+
+/* =====================================================
+   TABLET
+===================================================== */
 
 @media (max-width: 1000px) {
+
   .navigation {
     gap: 13px;
   }
@@ -951,11 +1094,15 @@ footer {
   .hero {
     min-height: 520px;
   }
+
 }
 
-/* ================= MOBILE ================= */
+/* =====================================================
+   MOBILE
+===================================================== */
 
 @media (max-width: 700px) {
+
   .container {
     width: 92%;
   }
@@ -1143,11 +1290,15 @@ footer {
   .player-brand {
     font-size: 12px;
   }
+
 }
 
-/* ================= SMALL MOBILE ================= */
+/* =====================================================
+   SMALL MOBILE
+===================================================== */
 
 @media (max-width: 380px) {
+
   .brand span {
     font-size: 12px;
   }
@@ -1183,83 +1334,37 @@ footer {
   .section-heading h2 {
     font-size: 17px;
   }
+
 }
 
-/* ZANTHOR FLIX ULTRA - MOBILE LAYOUT FIX */
+/* =====================================================
+   FINAL LAYOUT FIX
+===================================================== */
 
 html,
 body {
   width: 100%;
   max-width: 100%;
-  overflow-x: hidden !important;
-}
-
-.container {
-  width: 92% !important;
-  max-width: 1450px !important;
-  margin-left: auto !important;
-  margin-right: auto !important;
+  overflow-x: hidden;
 }
 
 main,
-main section,
-.section,
-.catalog-section {
-  width: 100% !important;
-  max-width: 100% !important;
-  min-width: 0 !important;
-  margin-left: 0 !important;
-  margin-right: 0 !important;
-  transform: none !important;
-  float: none !important;
-}
-
-.section-heading {
-  width: 100% !important;
-  min-width: 0 !important;
-  display: flex !important;
-  justify-content: space-between !important;
-  align-items: center !important;
+main section {
+  min-width: 0;
 }
 
 .movie-row {
-  width: 100% !important;
-  min-width: 0 !important;
-  max-width: 100% !important;
+  max-width: 100%;
 }
 
 .catalog-grid {
-  width: 100% !important;
-  min-width: 0 !important;
+  width: 100%;
+  min-width: 0;
 }
 
-@media (max-width: 700px) {
-
-  .section,
-  .catalog-section {
-    display: block !important;
-    padding: 45px 0 10px !important;
-  }
-
-  .section > .container,
-  .catalog-section > .container {
-    width: 92% !important;
-    max-width: 92% !important;
-    margin-left: auto !important;
-    margin-right: auto !important;
-  }
-
-  .section-heading {
-    flex-wrap: wrap;
-    gap: 12px;
-  }
-
-  .catalog-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-  }
-
-  .catalog-filters {
-    max-width: 100%;
-    overflow: hidden;
-  }
+.search-panel[hidden],
+.movie-modal[hidden],
+.account-modal[hidden],
+.player-screen[hidden] {
+  display: none !important;
 }
