@@ -11,6 +11,49 @@
   <link rel="icon" href="assets/logo.png">
   <link rel="stylesheet" href="style.css">
 </head>
+  
+<!-- ZANTHOR ACCOUNT SYSTEM -->
+<section class="account-modal" id="accountModal" hidden>
+  <div class="account-box">
+    <button type="button" id="accountClose" class="account-close">×</button>
+
+    <div class="account-brand">ZANTHOR <span>FLIX ULTRA</span></div>
+
+    <h2 id="accountHeading">Bienvenue</h2>
+    <p id="accountMessage">Connectez-vous à votre compte.</p>
+
+    <div id="authForms">
+      <input id="authName" type="text"
+        placeholder="Votre nom" autocomplete="name" hidden>
+
+      <input id="authEmail" type="email"
+        placeholder="Adresse email" autocomplete="email">
+
+      <input id="authPassword" type="password"
+        placeholder="Mot de passe" autocomplete="current-password">
+
+      <button id="emailAuthBtn" type="button">
+        SE CONNECTER
+      </button>
+
+      <button id="googleAuthBtn" type="button">
+        CONTINUER AVEC GOOGLE
+      </button>
+
+      <button id="authSwitchBtn" type="button">
+        Créer un compte
+      </button>
+    </div>
+
+    <div id="accountProfile" hidden>
+      <p id="accountUserName"></p>
+      <p id="accountUserEmail"></p>
+      <button id="logoutBtn" type="button">DÉCONNEXION</button>
+    </div>
+
+    <p id="authError" role="alert"></p>
+  </div>
+</section>
 
 <body>
 
