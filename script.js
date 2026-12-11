@@ -631,7 +631,7 @@ function setupHero() {
 
 function setupProfile() {
   $("#profileBtn")?.addEventListener("click", () => {
-    toast("Espace profil : bientôt disponible.");
+    openAccountModal();
   });
 }
 
