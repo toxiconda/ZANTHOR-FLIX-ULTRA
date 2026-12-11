@@ -887,8 +887,8 @@ function displayUser(user) {
     }
 
     if (profileButton) {
-      profileButton.textContent =
-        user.displayName || "Mon compte";
+      profileButton.textContent = "MON COMPTE";
+      profileButton.classList.add("logged-in");
     }
 
   } else {
@@ -896,7 +896,8 @@ function displayUser(user) {
     if (profile) profile.hidden = true;
 
     if (profileButton) {
-      profileButton.textContent = "Mon compte";
+      profileButton.textContent = "MON COMPTE";
+      profileButton.classList.remove("logged-in");
     }
   }
 }
