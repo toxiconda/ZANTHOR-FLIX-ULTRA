@@ -1,4 +1,9 @@
 
+/* ==========================================
+   ZANTHOR FLIX ULTRA
+   CATALOGUE + PLAYER + FIREBASE AUTH
+========================================== */
+
 const API_BASE = "https://zanthor-flix-server.onrender.com";
 const IMAGE_BASE = "https://image.tmdb.org/t/p/w500";
 const BACKDROP_BASE = "https://image.tmdb.org/t/p/w1280";
@@ -15,6 +20,10 @@ const state = {
 
 const $ = selector => document.querySelector(selector);
 const $$ = selector => [...document.querySelectorAll(selector)];
+
+/* ==========================================
+   OUTILS
+========================================== */
 
 function escapeHTML(value = "") {
   return String(value).replace(/[&<>"']/g, char => ({
@@ -38,6 +47,7 @@ function toast(message) {
   element.classList.add("show");
 
   clearTimeout(toast.timer);
+
   toast.timer = setTimeout(() => {
     element.classList.remove("show");
   }, 3000);
@@ -53,12 +63,18 @@ async function apiRequest(endpoint) {
   return response.json();
 }
 
+/* ==========================================
+   FORMATAGE DES CONTENUS
+========================================== */
+
 function formatContent(item, forcedType = null) {
   const type = forcedType || (
     item.media_type === "tv" ? "Série" : "Film"
   );
 
   const genres = item.genre_ids || [];
+
+  const date = item.release_date || item.first_air_date || "";
 
   return {
     id: item.id,
@@ -68,8 +84,8 @@ function formatContent(item, forcedType = null) {
     description: item.overview || "Aucune description disponible.",
     poster: item.poster_path ? IMAGE_BASE + item.poster_path : "",
     backdrop: item.backdrop_path ? BACKDROP_BASE + item.backdrop_path : "",
-    date: item.release_date || item.first_air_date || "",
-    year: (item.release_date || item.first_air_date || "").slice(0, 4),
+    date,
+    year: date.slice(0, 4),
     rating: Number(item.vote_average || 0).toFixed(1),
     language: item.original_language || "",
     genres,
@@ -91,6 +107,10 @@ function uniqueContents(items) {
   });
 }
 
+/* ==========================================
+   CARTES ET AFFICHAGE
+========================================== */
+
 function cardHTML(item) {
   const title = escapeHTML(item.title);
   const poster = item.poster ? escapeHTML(item.poster) : "";
@@ -104,6 +124,7 @@ function cardHTML(item) {
       aria-label="Voir ${title}">
 
       <div class="poster-wrap">
+
         ${poster
           ? `<img src="${poster}" alt="${title}" loading="lazy"
               onerror="this.style.display='none'">`
@@ -111,21 +132,28 @@ function cardHTML(item) {
         }
 
         <span class="rating">★ ${item.rating}</span>
-        <span class="card-type">${escapeHTML(item.type)}</span>
+
+        <span class="card-type">
+          ${escapeHTML(item.type)}
+        </span>
 
         <div class="poster-overlay">
           <span class="play-icon">▶</span>
         </div>
+
       </div>
 
       <h3>${title}</h3>
+
       <p>${escapeHTML(item.year || "Date inconnue")}</p>
+
     </article>
   `;
 }
 
 function renderRow(selector, items) {
   const container = $(selector);
+
   if (!container) return;
 
   container.innerHTML = items.length
@@ -146,6 +174,10 @@ function renderCatalog(items) {
   }
 }
 
+/* ==========================================
+   FILTRES
+========================================== */
+
 function matchesFilter(item, filter) {
   if (filter === "Tous") return true;
 
@@ -153,7 +185,9 @@ function matchesFilter(item, filter) {
     return item.type === filter;
   }
 
-  if (filter === "Anime") return item.isAnime;
+  if (filter === "Anime") {
+    return item.isAnime;
+  }
 
   const genreMap = {
     Action: 28,
@@ -177,6 +211,7 @@ function applyFilter(filter) {
   );
 
   state.filtered = results;
+
   renderCatalog(results);
 
   $$(".filter").forEach(button => {
@@ -187,7 +222,9 @@ function applyFilter(filter) {
   });
 }
 
-/* OUVRIR LES DETAILS */
+/* ==========================================
+   DETAILS DU CONTENU
+========================================== */
 
 function openContent(item) {
   if (!item) return;
@@ -195,7 +232,11 @@ function openContent(item) {
   state.selected = item;
 
   const modal = $("#movieModal");
-  if (!modal) return;
+
+  if (!modal) {
+    toast("Fenêtre des détails introuvable.");
+    return;
+  }
 
   const title = $("#modalTitle");
   const category = $("#modalCategory");
@@ -213,7 +254,9 @@ function openContent(item) {
       `${item.year || "Date inconnue"} • ★ ${item.rating}`;
   }
 
-  if (description) description.textContent = item.description;
+  if (description) {
+    description.textContent = item.description;
+  }
 
   if (cover) {
     cover.src = item.backdrop || item.poster || "";
@@ -235,6 +278,7 @@ function openContent(item) {
 
   modal.classList.add("show");
   modal.setAttribute("aria-hidden", "false");
+
   document.body.classList.add("modal-open");
 }
 
@@ -256,7 +300,10 @@ function closeModal() {
   document.body.classList.remove("modal-open");
 }
 
-/* LECTEUR VIDEO */
+/* ==========================================
+   LECTEUR VIDEO
+   BANDES-ANNONCES OFFICIELLES
+========================================== */
 
 function getPlayerElements() {
   return {
@@ -270,7 +317,12 @@ function getPlayerElements() {
 function openPlayerScreen(item) {
   const elements = getPlayerElements();
 
-  if (!elements.screen || !elements.video) {
+  if (
+    !elements.screen ||
+    !elements.video ||
+    !elements.title ||
+    !elements.status
+  ) {
     toast("Écran lecteur introuvable. Vérifiez index.html.");
     return false;
   }
@@ -280,12 +332,24 @@ function openPlayerScreen(item) {
   closeModal();
 
   elements.title.textContent = item.title;
-  elements.status.textContent = "Recherche d'une bande-annonce...";
+
+  elements.status.textContent =
+    "Recherche d'une bande-annonce officielle...";
 
   elements.video.pause();
   elements.video.removeAttribute("src");
+
   elements.video.poster = item.backdrop || item.poster || "";
   elements.video.load();
+
+  elements.video.hidden = true;
+
+  const iframe = $("#youtubeTrailer");
+
+  if (iframe) {
+    iframe.src = "";
+    iframe.hidden = true;
+  }
 
   elements.screen.hidden = false;
   elements.screen.setAttribute("aria-hidden", "false");
@@ -298,19 +362,21 @@ function openPlayerScreen(item) {
 function showYouTubeTrailer(key) {
   const elements = getPlayerElements();
 
-  if (!elements.screen) return;
-
   const container = $(".player-video-container");
-  if (!container) return;
+
+  if (!container || !elements.video) return;
 
   let iframe = $("#youtubeTrailer");
 
   if (!iframe) {
     iframe = document.createElement("iframe");
+
     iframe.id = "youtubeTrailer";
     iframe.title = "Bande-annonce officielle";
+
     iframe.allow =
       "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+
     iframe.allowFullscreen = true;
 
     iframe.style.width = "100%";
@@ -321,9 +387,8 @@ function showYouTubeTrailer(key) {
     container.appendChild(iframe);
   }
 
-  const video = elements.video;
-  video.pause();
-  video.hidden = true;
+  elements.video.pause();
+  elements.video.hidden = true;
 
   iframe.hidden = false;
 
@@ -334,81 +399,62 @@ function showYouTubeTrailer(key) {
     "Bande-annonce officielle • YouTube";
 }
 
-function showDirectVideo(url) {
-  const elements = getPlayerElements();
-
-  if (!elements.video) return;
-
-  const iframe = $("#youtubeTrailer");
-
-  if (iframe) {
-    iframe.src = "";
-    iframe.hidden = true;
-  }
-
-  elements.video.hidden = false;
-  elements.video.src = url;
-  elements.video.load();
-
-  elements.video.play().catch(() => {
-    elements.status.textContent =
-      "Appuyez sur Play pour démarrer la vidéo.";
-  });
-
-  elements.status.textContent = "Lecture vidéo";
-}
-
-
 async function playTrailer(item) {
+  if (!item) return;
+
   if (!openPlayerScreen(item)) return;
 
   const elements = getPlayerElements();
 
   try {
-    elements.status.textContent =
-      "Recherche de vidéos sur Internet Archive...";
+    const mediaType = item.type === "Série" ? "tv" : "movie";
 
     const data = await apiRequest(
-      `/api/archive/search?q=${encodeURIComponent(item.title)}`
+      `/api/${mediaType === "tv" ? "tv" : "movie"}/${item.id}/videos`
     );
 
-    if (!state.playerOpen || state.selected?.id !== item.id) return;
+    if (
+      !state.playerOpen ||
+      state.selected?.id !== item.id ||
+      state.selected?.type !== item.type
+    ) {
+      return;
+    }
 
     const results = data.results || [];
 
-    if (!results.length) {
-      elements.status.textContent =
-        "Aucune vidéo avec une licence compatible trouvée pour ce titre.";
+    const trailer =
+      results.find(video =>
+        video.site === "YouTube" &&
+        video.type === "Trailer" &&
+        video.official === true
+      ) ||
+      results.find(video =>
+        video.site === "YouTube" &&
+        video.type === "Trailer"
+      ) ||
+      results.find(video =>
+        video.site === "YouTube" &&
+        video.type === "Teaser"
+      );
 
-      toast("Aucune vidéo disponible.");
+    if (!trailer || !trailer.key) {
+      elements.status.textContent =
+        "Aucune bande-annonce officielle disponible pour ce contenu.";
+
+      toast("Aucune bande-annonce disponible.");
       return;
     }
 
-    const video = results.find(item =>
-      item.videoUrl &&
-      item.videoUrl.startsWith("https://archive.org/download/")
-    );
-
-    if (!video) {
-      elements.status.textContent =
-        "Aucun fichier vidéo compatible trouvé.";
-      return;
-    }
-
-    showDirectVideo(video.videoUrl);
-
-    elements.status.textContent =
-      `Source : Internet Archive • ${video.title} • Licence : ${video.license || "À vérifier"}`;
-
-    console.log("Vidéo trouvée :", video);
+    showYouTubeTrailer(trailer.key);
 
   } catch (error) {
-    console.error("Erreur Internet Archive :", error);
+    console.error("Erreur bande-annonce :", error);
 
     elements.status.textContent =
-      "Impossible de récupérer les vidéos. Réessayez.";
+      "Impossible de récupérer la bande-annonce. Réessayez.";
 
-    toast("Erreur de connexion Internet Archive.");
+    toast("Erreur de connexion au serveur.");
   }
 }
 
@@ -431,6 +477,7 @@ function closePlayerScreen() {
   }
 
   elements.screen.hidden = true;
+
   elements.screen.setAttribute("aria-hidden", "true");
 
   document.body.style.overflow = "";
@@ -440,7 +487,10 @@ function closePlayerScreen() {
 }
 
 function setupPlayer() {
-  $("#playerBack")?.addEventListener("click", closePlayerScreen);
+  $("#playerBack")?.addEventListener(
+    "click",
+    closePlayerScreen
+  );
 
   $("#watchBtn")?.addEventListener("click", () => {
     if (!state.selected) {
@@ -452,7 +502,9 @@ function setupPlayer() {
   });
 }
 
-/* CARTES */
+/* ==========================================
+   EVENEMENTS DES CARTES
+========================================== */
 
 function findContent(card) {
   return state.contents.find(item =>
@@ -464,6 +516,7 @@ function findContent(card) {
 function bindCardEvents() {
   document.addEventListener("click", event => {
     const card = event.target.closest(".media-card");
+
     if (!card) return;
 
     openContent(findContent(card));
@@ -472,14 +525,19 @@ function bindCardEvents() {
   document.addEventListener("keydown", event => {
     const card = event.target.closest(".media-card");
 
-    if (card && (event.key === "Enter" || event.key === " ")) {
+    if (
+      card &&
+      (event.key === "Enter" || event.key === " ")
+    ) {
       event.preventDefault();
       openContent(findContent(card));
     }
   });
 }
 
-/* NAVIGATION */
+/* ==========================================
+   NAVIGATION
+========================================== */
 
 function setupNavigation() {
   const menu = $("#menuBtn");
@@ -491,17 +549,20 @@ function setupNavigation() {
 
   $$(".nav-link").forEach(link => {
     link.addEventListener("click", () => {
-      $$(".nav-link").forEach(item =>
-        item.classList.remove("active")
-      );
+      $$(".nav-link").forEach(item => {
+        item.classList.remove("active");
+      });
 
       link.classList.add("active");
+
       navigation?.classList.remove("show");
     });
   });
 }
 
-/* RECHERCHE */
+/* ==========================================
+   RECHERCHE
+========================================== */
 
 function setupSearch() {
   const toggle = $("#searchToggle");
@@ -516,6 +577,9 @@ function setupSearch() {
 
   clear?.addEventListener("click", () => {
     if (input) input.value = "";
+
+    state.searchRequest++;
+
     applyFilter(state.currentFilter);
   });
 
@@ -524,6 +588,7 @@ function setupSearch() {
 
     state.searchTimer = setTimeout(async () => {
       const query = input.value.trim();
+
       const requestNumber = ++state.searchRequest;
 
       if (!query) {
@@ -546,18 +611,26 @@ function setupSearch() {
           .map(item => formatContent(item));
 
         state.filtered = results;
+
         renderCatalog(results);
 
-        if (!results.length) toast("Aucun résultat trouvé.");
+        if (!results.length) {
+          toast("Aucun résultat trouvé.");
+        }
+
       } catch (error) {
-        console.error(error);
+        console.error("Erreur recherche :", error);
+
         toast("La recherche est momentanément indisponible.");
       }
+
     }, 450);
   });
 }
 
-/* FILTRES */
+/* ==========================================
+   FILTRES ET CAROUSELS
+========================================== */
 
 function setupFilters() {
   $$(".filter").forEach(button => {
@@ -567,15 +640,15 @@ function setupFilters() {
   });
 }
 
-/* CAROUSELS */
-
 function setupCarousels() {
   $$(".arrow-btn").forEach(button => {
     button.addEventListener("click", () => {
       const target = $("#" + button.dataset.scroll);
+
       if (!target) return;
 
-      const direction = button.dataset.direction === "left" ? -1 : 1;
+      const direction =
+        button.dataset.direction === "left" ? -1 : 1;
 
       target.scrollBy({
         left: direction * 280,
@@ -585,17 +658,24 @@ function setupCarousels() {
   });
 }
 
-/* MODAL */
+/* ==========================================
+   MODAL
+========================================== */
 
 function setupModal() {
-  $("#modalClose")?.addEventListener("click", closeModal);
+  $("#modalClose")?.addEventListener(
+    "click",
+    closeModal
+  );
 
   $("#movieModal")?.addEventListener("click", event => {
-    if (event.target.id === "movieModal") closeModal();
+    if (event.target.id === "movieModal") {
+      closeModal();
+    }
   });
 
   $("#downloadBtn")?.addEventListener("click", () => {
-    toast("Aucun fichier téléchargeable autorisé n'est configuré.");
+    toast("Aucun téléchargement autorisé n'est configuré.");
   });
 
   document.addEventListener("keydown", event => {
@@ -604,30 +684,41 @@ function setupModal() {
         closePlayerScreen();
       } else {
         closeModal();
+        closeAccountModal();
       }
     }
   });
 }
 
-/* HERO */
+/* ==========================================
+   HERO
+========================================== */
 
 function setupHero() {
   $("#heroWatch")?.addEventListener("click", () => {
     const item = state.contents[0];
 
-    if (item) openContent(item);
-    else toast("Chargement du catalogue...");
+    if (item) {
+      openContent(item);
+    } else {
+      toast("Chargement du catalogue...");
+    }
   });
 
   $("#heroDetails")?.addEventListener("click", () => {
     const item = state.contents[0];
 
-    if (item) openContent(item);
-    else toast("Chargement du catalogue...");
+    if (item) {
+      openContent(item);
+    } else {
+      toast("Chargement du catalogue...");
+    }
   });
 }
 
-/* CHARGEMENT CATALOGUE */
+/* ==========================================
+   CHARGEMENT DU CATALOGUE
+========================================== */
 
 async function loadCatalogue() {
   try {
@@ -666,7 +757,9 @@ async function loadCatalogue() {
       item.type === "Série"
     );
 
-    const anime = state.contents.filter(item => item.isAnime);
+    const anime = state.contents.filter(item =>
+      item.isAnime
+    );
 
     renderRow("#trendingRow", trendingItems);
     renderRow("#moviesRow", allMovies);
@@ -676,6 +769,7 @@ async function loadCatalogue() {
     applyFilter("Tous");
 
     toast("Catalogue chargé avec succès.");
+
   } catch (error) {
     console.error("Erreur catalogue :", error);
 
@@ -692,21 +786,27 @@ async function loadCatalogue() {
 }
 
 /* ==========================================
-   ZANTHOR FLIX ULTRA - FIREBASE AUTH
+   FIREBASE AUTHENTICATION
 ========================================== */
 
 let authIsRegister = false;
+let authReady = false;
 
 function openAccountModal() {
-  const modal = document.querySelector("#accountModal");
-  if (!modal) return;
+  const modal = $("#accountModal");
+
+  if (!modal) {
+    toast("Fenêtre de compte introuvable.");
+    return;
+  }
 
   modal.hidden = false;
   modal.setAttribute("aria-hidden", "false");
 }
 
 function closeAccountModal() {
-  const modal = document.querySelector("#accountModal");
+  const modal = $("#accountModal");
+
   if (!modal) return;
 
   modal.hidden = true;
@@ -714,68 +814,200 @@ function closeAccountModal() {
 }
 
 function showAuthError(message) {
-  const error = document.querySelector("#authError");
-  if (error) error.textContent = message;
+  const error = $("#authError");
+
+  if (error) {
+    error.textContent = message;
+  }
 }
 
 function updateAuthForm() {
-  const heading = document.querySelector("#accountHeading");
-  const message = document.querySelector("#accountMessage");
-  const name = document.querySelector("#authName");
-  const button = document.querySelector("#emailAuthBtn");
-  const switchButton = document.querySelector("#authSwitchBtn");
+  const heading = $("#accountHeading");
+  const message = $("#accountMessage");
+  const name = $("#authName");
+  const button = $("#emailAuthBtn");
+  const switchButton = $("#authSwitchBtn");
+  const password = $("#authPassword");
 
-  if (heading) heading.textContent =
-    authIsRegister ? "Créer un compte" : "Bienvenue";
+  if (heading) {
+    heading.textContent = authIsRegister
+      ? "Créer un compte"
+      : "Bienvenue";
+  }
 
-  if (message) message.textContent =
-    authIsRegister
+  if (message) {
+    message.textContent = authIsRegister
       ? "Créez votre compte ZANTHOR FLIX."
       : "Connectez-vous à votre compte.";
+  }
 
-  if (name) name.hidden = !authIsRegister;
+  if (name) {
+    name.hidden = !authIsRegister;
+    name.required = authIsRegister;
+  }
 
-  if (button) button.textContent =
-    authIsRegister ? "CRÉER MON COMPTE" : "SE CONNECTER";
+  if (password) {
+    password.autocomplete = authIsRegister
+      ? "new-password"
+      : "current-password";
+  }
 
-  if (switchButton) switchButton.textContent =
-    authIsRegister
+  if (button) {
+    button.textContent = authIsRegister
+      ? "CRÉER MON COMPTE"
+      : "SE CONNECTER";
+  }
+
+  if (switchButton) {
+    switchButton.textContent = authIsRegister
       ? "Déjà un compte ? Se connecter"
       : "Créer un compte";
+  }
+}
+
+function displayUser(user) {
+  const forms = $("#authForms");
+  const profile = $("#accountProfile");
+
+  const userName = $("#accountUserName");
+  const userEmail = $("#accountUserEmail");
+  const profileButton = $("#profileBtn");
+
+  if (user) {
+    if (forms) forms.hidden = true;
+    if (profile) profile.hidden = false;
+
+    if (userName) {
+      userName.textContent =
+        user.displayName || "Utilisateur ZANTHOR";
+    }
+
+    if (userEmail) {
+      userEmail.textContent = user.email || "";
+    }
+
+    if (profileButton) {
+      profileButton.textContent =
+        user.displayName || "Mon compte";
+    }
+
+  } else {
+    if (forms) forms.hidden = false;
+    if (profile) profile.hidden = true;
+
+    if (profileButton) {
+      profileButton.textContent = "Mon compte";
+    }
+  }
+}
+
+function getAuthErrorMessage(error) {
+  const messages = {
+    "auth/email-already-in-use":
+      "Cette adresse email est déjà utilisée.",
+
+    "auth/invalid-email":
+      "Adresse email invalide.",
+
+    "auth/weak-password":
+      "Mot de passe trop faible. Utilisez au moins 6 caractères.",
+
+    "auth/user-not-found":
+      "Aucun compte trouvé avec cet email.",
+
+    "auth/wrong-password":
+      "Mot de passe incorrect.",
+
+    "auth/invalid-credential":
+      "Email ou mot de passe incorrect.",
+
+    "auth/too-many-requests":
+      "Trop de tentatives. Réessayez plus tard.",
+
+    "auth/network-request-failed":
+      "Problème de connexion Internet.",
+
+    "auth/operation-not-allowed":
+      "Cette méthode de connexion n'est pas activée dans Firebase.",
+
+    "auth/unauthorized-domain":
+      "Ce domaine n'est pas autorisé dans Firebase.",
+
+    "auth/popup-closed-by-user":
+      "La fenêtre Google a été fermée.",
+
+    "auth/popup-blocked":
+      "La fenêtre Google a été bloquée.",
+
+    "auth/account-exists-with-different-credential":
+      "Un compte existe déjà avec une autre méthode de connexion."
+  };
+
+  return messages[error.code] ||
+    "Une erreur est survenue. Vérifiez votre connexion et réessayez.";
 }
 
 function setupAuth() {
-  const modal = document.querySelector("#accountModal");
+  const modal = $("#accountModal");
+
   if (!modal) {
     console.error("accountModal introuvable dans index.html");
     return;
   }
 
-  const emailInput = document.querySelector("#authEmail");
-  const passwordInput = document.querySelector("#authPassword");
-  const nameInput = document.querySelector("#authName");
+  if (
+    typeof firebase === "undefined" ||
+    !firebase.apps ||
+    !firebase.apps.length
+  ) {
+    showAuthError(
+      "Firebase n'est pas initialisé. Vérifiez firebase-config.js."
+    );
 
-  const emailButton = document.querySelector("#emailAuthBtn");
-  const googleButton = document.querySelector("#googleAuthBtn");
-  const switchButton = document.querySelector("#authSwitchBtn");
-  const logoutButton = document.querySelector("#logoutBtn");
+    console.error("Firebase non initialisé.");
+    return;
+  }
 
-  const forms = document.querySelector("#authForms");
-  const profile = document.querySelector("#accountProfile");
+  const auth = firebase.auth();
+
+  const emailInput = $("#authEmail");
+  const passwordInput = $("#authPassword");
+  const nameInput = $("#authName");
+
+  const emailButton = $("#emailAuthBtn");
+  const googleButton = $("#googleAuthBtn");
+  const switchButton = $("#authSwitchBtn");
+  const logoutButton = $("#logoutBtn");
 
   const googleProvider = new firebase.auth.GoogleAuthProvider();
 
-  firebase.auth().setPersistence(
+  /* Persistance de la session */
+
+  const persistenceReady = auth.setPersistence(
     firebase.auth.Auth.Persistence.LOCAL
-  ).catch(error => console.error(error));
+  );
+
+  persistenceReady.catch(error => {
+    console.error("Erreur persistance Firebase :", error);
+  });
+
+  /* Basculer entre connexion et inscription */
 
   switchButton?.addEventListener("click", () => {
     authIsRegister = !authIsRegister;
+
     showAuthError("");
     updateAuthForm();
   });
 
+  /* Inscription et connexion Email */
+
   emailButton?.addEventListener("click", async () => {
+    if (!emailInput || !passwordInput || !nameInput) {
+      showAuthError("Champs du formulaire introuvables.");
+      return;
+    }
+
     const email = emailInput.value.trim();
     const password = passwordInput.value;
     const name = nameInput.value.trim();
@@ -783,12 +1015,16 @@ function setupAuth() {
     showAuthError("");
 
     if (!email || !password) {
-      showAuthError("Remplissez votre email et votre mot de passe.");
+      showAuthError(
+        "Remplissez votre email et votre mot de passe."
+      );
       return;
     }
 
     if (password.length < 6) {
-      showAuthError("Le mot de passe doit contenir au moins 6 caractères.");
+      showAuthError(
+        "Le mot de passe doit contenir au moins 6 caractères."
+      );
       return;
     }
 
@@ -800,18 +1036,25 @@ function setupAuth() {
     emailButton.disabled = true;
 
     try {
+      await persistenceReady;
+
       if (authIsRegister) {
-        const result = await firebase.auth()
-          .createUserWithEmailAndPassword(email, password);
+        const result = await auth.createUserWithEmailAndPassword(
+          email,
+          password
+        );
 
         await result.user.updateProfile({
           displayName: name
         });
 
         toast("Compte créé avec succès !");
+
       } else {
-        await firebase.auth()
-          .signInWithEmailAndPassword(email, password);
+        await auth.signInWithEmailAndPassword(
+          email,
+          password
+        );
 
         toast("Connexion réussie !");
       }
@@ -819,142 +1062,158 @@ function setupAuth() {
       closeAccountModal();
 
     } catch (error) {
-      const messages = {
-        "auth/email-already-in-use": "Cette adresse email est déjà utilisée.",
-        "auth/invalid-email": "Adresse email invalide.",
-        "auth/weak-password": "Mot de passe trop faible.",
-        "auth/user-not-found": "Aucun compte trouvé avec cet email.",
-        "auth/wrong-password": "Mot de passe incorrect.",
-        "auth/invalid-credential": "Email ou mot de passe incorrect.",
-        "auth/too-many-requests": "Trop de tentatives. Réessayez plus tard."
-      };
+      console.error("Firebase Email Auth :", error);
 
-      showAuthError(
-        messages[error.code] || "Une erreur est survenue. Réessayez."
-      );
-
-      console.error("Firebase Auth:", error);
+      showAuthError(getAuthErrorMessage(error));
 
     } finally {
       emailButton.disabled = false;
     }
   });
 
+  /* Connexion Google */
+
   googleButton?.addEventListener("click", async () => {
     showAuthError("");
+
     googleButton.disabled = true;
 
     try {
-      await firebase.auth().signInWithPopup(googleProvider);
+      await persistenceReady;
+
+      await auth.signInWithPopup(googleProvider);
+
       closeAccountModal();
+
       toast("Connexion Google réussie !");
 
     } catch (error) {
+      console.error("Firebase Google Auth :", error);
+
       if (
         error.code === "auth/popup-blocked" ||
         error.code === "auth/popup-closed-by-user" ||
         error.code === "auth/cancelled-popup-request"
       ) {
         try {
-          await firebase.auth().signInWithRedirect(googleProvider);
+          await auth.signInWithRedirect(googleProvider);
           return;
+
         } catch (redirectError) {
-          showAuthError("Connexion Google impossible. Réessayez.");
-          console.error(redirectError);
+          console.error("Google Redirect :", redirectError);
+
+          showAuthError(
+            getAuthErrorMessage(redirectError)
+          );
         }
+
       } else {
-        showAuthError("Connexion Google impossible. Vérifiez votre configuration.");
-        console.error(error);
+        showAuthError(getAuthErrorMessage(error));
       }
+
     } finally {
       googleButton.disabled = false;
     }
   });
 
+  /* Résultat après retour de Google */
+
+  auth.getRedirectResult().catch(error => {
+    console.error("Google Redirect Result :", error);
+
+    showAuthError(getAuthErrorMessage(error));
+  });
+
+  /* Déconnexion */
+
   logoutButton?.addEventListener("click", async () => {
     try {
-      await firebase.auth().signOut();
+      await auth.signOut();
+
       toast("Déconnexion réussie.");
+
       closeAccountModal();
+
     } catch (error) {
-      showAuthError("Impossible de vous déconnecter.");
-      console.error(error);
+      console.error("Erreur déconnexion :", error);
+
+      showAuthError(
+        "Impossible de vous déconnecter. Réessayez."
+      );
     }
   });
 
-  document.querySelector("#accountClose")
-    ?.addEventListener("click", closeAccountModal);
+  /* Fermer la fenêtre */
+
+  $("#accountClose")?.addEventListener(
+    "click",
+    closeAccountModal
+  );
 
   modal.addEventListener("click", event => {
-    if (event.target === modal) closeAccountModal();
+    if (event.target === modal) {
+      closeAccountModal();
+    }
   });
 
-  firebase.auth().getRedirectResult().catch(error => {
-    console.error("Google redirect:", error);
-    showAuthError("La connexion Google n'a pas abouti.");
-  });
+  /* Vérifier l'utilisateur connecté */
 
-  firebase.auth().onAuthStateChanged(user => {
+  auth.onAuthStateChanged(user => {
+    authReady = true;
+
+    displayUser(user);
+
     if (user) {
-      if (forms) forms.hidden = true;
-      if (profile) profile.hidden = false;
-
-      const userName = document.querySelector("#accountUserName");
-      const userEmail = document.querySelector("#accountUserEmail");
-
-      if (userName) {
-        userName.textContent = user.displayName || "Utilisateur ZANTHOR";
-      }
-
-      if (userEmail) {
-        userEmail.textContent = user.email || "";
-      }
-
-      const profileButton = document.querySelector("#profileBtn");
-      if (profileButton) {
-        profileButton.textContent = user.displayName || "Mon compte";
-      }
-
+      console.log("Utilisateur connecté :", user.email);
     } else {
-      if (forms) forms.hidden = false;
-      if (profile) profile.hidden = true;
-
-      const profileButton = document.querySelector("#profileBtn");
-      if (profileButton) profileButton.textContent = "Mon compte";
+      console.log("Aucun utilisateur connecté.");
     }
   });
 
   updateAuthForm();
 }
 
-/* OUVERTURE DU COMPTE */
+/* ==========================================
+   BOUTON PROFIL
+========================================== */
 
 function setupProfile() {
-  const button = document.querySelector("#profileBtn");
+  const button = $("#profileBtn");
 
   if (!button) {
-    console.error("Bouton profileBtn pa jwenn.");
+    console.error("Bouton profileBtn introuvable.");
     return;
   }
 
-  button.onclick = openAccountModal;
+  button.addEventListener("click", () => {
+    openAccountModal();
+  });
 }
 
-/* INITIALISATION */
+/* ==========================================
+   INITIALISATION
+========================================== */
 
 function initialize() {
   bindCardEvents();
+
   setupNavigation();
   setupSearch();
   setupFilters();
   setupCarousels();
+
   setupModal();
   setupPlayer();
+
   setupAuth();
-  setupHero();
   setupProfile();
+
+  setupHero();
 
   loadCatalogue();
 }
 
-document.addEventListener("DOMContentLoaded", initialize);
+document.addEventListener(
+  "DOMContentLoaded",
+  initialize
+);
