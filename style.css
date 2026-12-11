@@ -1151,3 +1151,36 @@ footer {
   display: block;
   flex-shrink: 0;
 }
+.header-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.header-actions #profileBtn.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 44px;
+  width: 44px;
+  min-width: 44px;
+  max-width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 50%;
+  white-space: nowrap;
+  overflow: hidden;
+  font-size: 19px;
+}
+
+.header-actions #profileBtn.logged-in {
+  color: #ff1744;
+  border-color: #ff1744;
+}
+
+.header-actions #profileBtn svg {
+  width: 20px;
+  height: 20px;
+}
