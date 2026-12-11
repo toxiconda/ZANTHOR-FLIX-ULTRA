@@ -886,40 +886,20 @@ function displayUser(user) {
       userEmail.textContent = user.email || "";
     }
 
-    if (profileButton) {
-      profileButton.innerHTML = `
-        <svg viewBox="0 0 24 24"
-          width="20" height="20"
-          fill="none" stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round">
-          <circle cx="12" cy="8" r="4"/>
-          <path d="M4 21a8 8 0 0 1 16 0"/>
-        </svg>
-      `;
-
+if (profileButton) {
+  profileButton.innerHTML = "👤";
+  profileButton.title = user.displayName || "Mon profil";
+  profileButton.classList.add("logged-in");
+}
       profileButton.title = user.displayName || "Mon compte";
       profileButton.setAttribute("aria-label", "Mon compte");
       profileButton.classList.add("logged-in");
     }
-
-  } else {
-    if (forms) forms.hidden = false;
-    if (profile) profile.hidden = true;
-
-    if (profileButton) {
-      profileButton.innerHTML = `
-        <svg viewBox="0 0 24 24"
-          width="20" height="20"
-          fill="none" stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round">
-          <circle cx="12" cy="8" r="4"/>
-          <path d="M4 21a8 8 0 0 1 16 0"/>
-        </svg>
-      `;
+if (profileButton) {
+  profileButton.textContent = "CONNEXION";
+  profileButton.title = "Se connecter";
+  profileButton.classList.remove("logged-in");
+}
 
       profileButton.title = "Mon compte";
       profileButton.setAttribute("aria-label", "Mon compte");
