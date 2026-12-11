@@ -627,14 +627,6 @@ function setupHero() {
   });
 }
 
-/* PROFIL */
-
-function setupProfile() {
-  $("#profileBtn")?.addEventListener("click", () => {
-    openAccountModal();
-  });
-}
-
 /* CHARGEMENT CATALOGUE */
 
 async function loadCatalogue() {
@@ -938,8 +930,14 @@ function setupAuth() {
 /* OUVERTURE DU COMPTE */
 
 function setupProfile() {
-  document.querySelector("#profileBtn")
-    ?.addEventListener("click", openAccountModal);
+  const button = document.querySelector("#profileBtn");
+
+  if (!button) {
+    console.error("Bouton profileBtn pa jwenn.");
+    return;
+  }
+
+  button.onclick = openAccountModal;
 }
 
 /* INITIALISATION */
