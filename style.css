@@ -1114,22 +1114,40 @@ footer {
   color: #ff5964;
   font-size: 13px;
 }
+/* ZANTHOR PROFILE BUTTON */
 #profileBtn {
-  min-width: 105px;
-  height: 42px;
-  padding: 0 14px;
-  border-radius: 25px;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+
+  width: 44px !important;
+  min-width: 44px !important;
+  max-width: 44px !important;
+  height: 44px !important;
+
+  flex: 0 0 44px !important;
+  box-sizing: border-box;
+
+  padding: 0 !important;
+  margin: 0;
+
+  border-radius: 50%;
   background: #111218;
-  color: white;
+  color: #ffffff;
   border: 1px solid #292b33;
-  font-weight: 800;
+
   cursor: pointer;
+  overflow: hidden;
 }
 
 #profileBtn.logged-in {
-  min-width: 44px;
-  width: 44px;
-  border-radius: 50%;
-  color: #ff2547;
   border-color: #ff1744;
+  color: #ff2547;
+}
+
+#profileBtn svg {
+  width: 20px;
+  height: 20px;
+  display: block;
+  flex-shrink: 0;
 }
