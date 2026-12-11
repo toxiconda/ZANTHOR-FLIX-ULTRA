@@ -1139,3 +1139,22 @@ footer {
   border-color: #ed1235;
   color: #ff2547;
 }
+#profileBtn {
+  min-width: 105px;
+  height: 42px;
+  padding: 0 14px;
+  border-radius: 25px;
+  background: #111218;
+  color: white;
+  border: 1px solid #292b33;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+#profileBtn.logged-in {
+  min-width: 44px;
+  width: 44px;
+  border-radius: 50%;
+  color: #ff2547;
+  border-color: #ff1744;
+  }
