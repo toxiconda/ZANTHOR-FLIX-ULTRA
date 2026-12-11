@@ -1,5 +1,5 @@
 const firebaseConfig = {
-  apiKey: "AIzaSyCVWBasDwH7n0W6KKZmALZmi50JYXse87s",
+  apiKey: "AIzaSyCVWBasDwH7n0W6KKZmALZmi50YJXse87s",
   authDomain: "zanthor-flix-ultra.firebaseapp.com",
   projectId: "zanthor-flix-ultra",
   storageBucket: "zanthor-flix-ultra.firebasestorage.app",
@@ -7,7 +7,6 @@ const firebaseConfig = {
   appId: "1:680767887664:web:b9b45733f37386d460d0f5"
 };
 
-firebase.initializeApp(firebaseConfig);
-
-const auth = firebase.auth();
-const googleProvider = new firebase.auth.GoogleAuthProvider();
+if (!firebase.apps.length) {
+  firebase.initializeApp(firebaseConfig);
+}
