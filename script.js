@@ -699,6 +699,249 @@ async function loadCatalogue() {
   }
 }
 
+/* ==========================================
+   ZANTHOR FLIX ULTRA - FIREBASE AUTH
+========================================== */
+
+let authIsRegister = false;
+
+function openAccountModal() {
+  const modal = document.querySelector("#accountModal");
+  if (!modal) return;
+
+  modal.hidden = false;
+  modal.setAttribute("aria-hidden", "false");
+}
+
+function closeAccountModal() {
+  const modal = document.querySelector("#accountModal");
+  if (!modal) return;
+
+  modal.hidden = true;
+  modal.setAttribute("aria-hidden", "true");
+}
+
+function showAuthError(message) {
+  const error = document.querySelector("#authError");
+  if (error) error.textContent = message;
+}
+
+function updateAuthForm() {
+  const heading = document.querySelector("#accountHeading");
+  const message = document.querySelector("#accountMessage");
+  const name = document.querySelector("#authName");
+  const button = document.querySelector("#emailAuthBtn");
+  const switchButton = document.querySelector("#authSwitchBtn");
+
+  if (heading) heading.textContent =
+    authIsRegister ? "Créer un compte" : "Bienvenue";
+
+  if (message) message.textContent =
+    authIsRegister
+      ? "Créez votre compte ZANTHOR FLIX."
+      : "Connectez-vous à votre compte.";
+
+  if (name) name.hidden = !authIsRegister;
+
+  if (button) button.textContent =
+    authIsRegister ? "CRÉER MON COMPTE" : "SE CONNECTER";
+
+  if (switchButton) switchButton.textContent =
+    authIsRegister
+      ? "Déjà un compte ? Se connecter"
+      : "Créer un compte";
+}
+
+function setupAuth() {
+  const modal = document.querySelector("#accountModal");
+  if (!modal) {
+    console.error("accountModal introuvable dans index.html");
+    return;
+  }
+
+  const emailInput = document.querySelector("#authEmail");
+  const passwordInput = document.querySelector("#authPassword");
+  const nameInput = document.querySelector("#authName");
+
+  const emailButton = document.querySelector("#emailAuthBtn");
+  const googleButton = document.querySelector("#googleAuthBtn");
+  const switchButton = document.querySelector("#authSwitchBtn");
+  const logoutButton = document.querySelector("#logoutBtn");
+
+  const forms = document.querySelector("#authForms");
+  const profile = document.querySelector("#accountProfile");
+
+  const googleProvider = new firebase.auth.GoogleAuthProvider();
+
+  firebase.auth().setPersistence(
+    firebase.auth.Auth.Persistence.LOCAL
+  ).catch(error => console.error(error));
+
+  switchButton?.addEventListener("click", () => {
+    authIsRegister = !authIsRegister;
+    showAuthError("");
+    updateAuthForm();
+  });
+
+  emailButton?.addEventListener("click", async () => {
+    const email = emailInput.value.trim();
+    const password = passwordInput.value;
+    const name = nameInput.value.trim();
+
+    showAuthError("");
+
+    if (!email || !password) {
+      showAuthError("Remplissez votre email et votre mot de passe.");
+      return;
+    }
+
+    if (password.length < 6) {
+      showAuthError("Le mot de passe doit contenir au moins 6 caractères.");
+      return;
+    }
+
+    if (authIsRegister && !name) {
+      showAuthError("Entrez votre nom.");
+      return;
+    }
+
+    emailButton.disabled = true;
+
+    try {
+      if (authIsRegister) {
+        const result = await firebase.auth()
+          .createUserWithEmailAndPassword(email, password);
+
+        await result.user.updateProfile({
+          displayName: name
+        });
+
+        toast("Compte créé avec succès !");
+      } else {
+        await firebase.auth()
+          .signInWithEmailAndPassword(email, password);
+
+        toast("Connexion réussie !");
+      }
+
+      closeAccountModal();
+
+    } catch (error) {
+      const messages = {
+        "auth/email-already-in-use": "Cette adresse email est déjà utilisée.",
+        "auth/invalid-email": "Adresse email invalide.",
+        "auth/weak-password": "Mot de passe trop faible.",
+        "auth/user-not-found": "Aucun compte trouvé avec cet email.",
+        "auth/wrong-password": "Mot de passe incorrect.",
+        "auth/invalid-credential": "Email ou mot de passe incorrect.",
+        "auth/too-many-requests": "Trop de tentatives. Réessayez plus tard."
+      };
+
+      showAuthError(
+        messages[error.code] || "Une erreur est survenue. Réessayez."
+      );
+
+      console.error("Firebase Auth:", error);
+
+    } finally {
+      emailButton.disabled = false;
+    }
+  });
+
+  googleButton?.addEventListener("click", async () => {
+    showAuthError("");
+    googleButton.disabled = true;
+
+    try {
+      await firebase.auth().signInWithPopup(googleProvider);
+      closeAccountModal();
+      toast("Connexion Google réussie !");
+
+    } catch (error) {
+      if (
+        error.code === "auth/popup-blocked" ||
+        error.code === "auth/popup-closed-by-user" ||
+        error.code === "auth/cancelled-popup-request"
+      ) {
+        try {
+          await firebase.auth().signInWithRedirect(googleProvider);
+          return;
+        } catch (redirectError) {
+          showAuthError("Connexion Google impossible. Réessayez.");
+          console.error(redirectError);
+        }
+      } else {
+        showAuthError("Connexion Google impossible. Vérifiez votre configuration.");
+        console.error(error);
+      }
+    } finally {
+      googleButton.disabled = false;
+    }
+  });
+
+  logoutButton?.addEventListener("click", async () => {
+    try {
+      await firebase.auth().signOut();
+      toast("Déconnexion réussie.");
+      closeAccountModal();
+    } catch (error) {
+      showAuthError("Impossible de vous déconnecter.");
+      console.error(error);
+    }
+  });
+
+  document.querySelector("#accountClose")
+    ?.addEventListener("click", closeAccountModal);
+
+  modal.addEventListener("click", event => {
+    if (event.target === modal) closeAccountModal();
+  });
+
+  firebase.auth().getRedirectResult().catch(error => {
+    console.error("Google redirect:", error);
+    showAuthError("La connexion Google n'a pas abouti.");
+  });
+
+  firebase.auth().onAuthStateChanged(user => {
+    if (user) {
+      if (forms) forms.hidden = true;
+      if (profile) profile.hidden = false;
+
+      const userName = document.querySelector("#accountUserName");
+      const userEmail = document.querySelector("#accountUserEmail");
+
+      if (userName) {
+        userName.textContent = user.displayName || "Utilisateur ZANTHOR";
+      }
+
+      if (userEmail) {
+        userEmail.textContent = user.email || "";
+      }
+
+      const profileButton = document.querySelector("#profileBtn");
+      if (profileButton) {
+        profileButton.textContent = user.displayName || "Mon compte";
+      }
+
+    } else {
+      if (forms) forms.hidden = false;
+      if (profile) profile.hidden = true;
+
+      const profileButton = document.querySelector("#profileBtn");
+      if (profileButton) profileButton.textContent = "Mon compte";
+    }
+  });
+
+  updateAuthForm();
+}
+
+/* OUVERTURE DU COMPTE */
+
+function setupProfile() {
+  document.querySelector("#profileBtn")
+    ?.addEventListener("click", openAccountModal);
+}
+
 /* INITIALISATION */
 
 function initialize() {
@@ -709,6 +952,7 @@ function initialize() {
   setupCarousels();
   setupModal();
   setupPlayer();
+  setupAuth();
   setupHero();
   setupProfile();
 
