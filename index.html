@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -6,32 +7,55 @@
   <meta name="theme-color" content="#08090d">
 
   <title>ZANTHOR FLIX ULTRA | Cinema Experience</title>
+
   <meta name="description" content="Découvrez les films, séries et animes populaires sur ZANTHOR FLIX ULTRA.">
 
   <link rel="icon" href="assets/logo.png">
   <link rel="stylesheet" href="style.css">
 </head>
-  
+
 <body>
-<!-- ZANTHOR ACCOUNT SYSTEM -->
+
+<!-- ACCOUNT SYSTEM -->
 <section class="account-modal" id="accountModal" hidden>
   <div class="account-box">
+
     <button type="button" id="accountClose" class="account-close">×</button>
 
-    <div class="account-brand">ZANTHOR <span>FLIX ULTRA</span></div>
+    <div class="account-brand">
+      ZANTHOR <span>FLIX ULTRA</span>
+    </div>
 
     <h2 id="accountHeading">Bienvenue</h2>
-    <p id="accountMessage">Connectez-vous à votre compte.</p>
 
+    <p id="accountMessage">
+      Connectez-vous à votre compte.
+    </p>
+
+    <!-- AUTH FORMS -->
     <div id="authForms">
-      <input id="authName" type="text"
-        placeholder="Votre nom" autocomplete="name" hidden>
 
-      <input id="authEmail" type="email"
-        placeholder="Adresse email" autocomplete="email">
+      <input
+        id="authName"
+        type="text"
+        placeholder="Votre nom"
+        autocomplete="name"
+        hidden
+      >
 
-      <input id="authPassword" type="password"
-        placeholder="Mot de passe" autocomplete="current-password">
+      <input
+        id="authEmail"
+        type="email"
+        placeholder="Adresse email"
+        autocomplete="email"
+      >
+
+      <input
+        id="authPassword"
+        type="password"
+        placeholder="Mot de passe"
+        autocomplete="current-password"
+      >
 
       <button id="emailAuthBtn" type="button">
         SE CONNECTER
@@ -44,265 +68,520 @@
       <button id="authSwitchBtn" type="button">
         Créer un compte
       </button>
+
     </div>
 
+    <!-- USER PROFILE -->
     <div id="accountProfile" hidden>
+
       <p id="accountUserName"></p>
+
       <p id="accountUserEmail"></p>
-      <button id="logoutBtn" type="button">DÉCONNEXION</button>
+
+      <button id="logoutBtn" type="button">
+        DÉCONNEXION
+      </button>
+
     </div>
 
     <p id="authError" role="alert"></p>
+
   </div>
 </section>
 
-  <!-- HEADER -->
-  <header class="header">
-    <div class="container header-inner">
 
-      <a href="#" class="brand">
-        <img src="assets/logo.png" alt="ZANTHOR FLIX"
-             onerror="this.style.display='none'">
-        <span>ZANTHOR <strong>FLIX</strong></span>
-      </a>
+<!-- HEADER -->
+<header class="header">
 
-      <nav id="navigation" class="navigation">
-        <a href="#" class="nav-link active">ACCUEIL</a>
-        <a href="#trending" class="nav-link">TENDANCES</a>
-        <a href="#movies" class="nav-link">FILMS</a>
-        <a href="#series" class="nav-link">SÉRIES</a>
-        <a href="#anime" class="nav-link">ANIME</a>
-        <a href="#allContent" class="nav-link">CATALOGUE</a>
-      </nav>
-<div class="header-actions">
-  <button class="icon-btn" id="searchToggle"
-    aria-label="Rechercher">⌕</button>
+  <div class="container header-inner">
 
-  <button class="icon-btn" id="profileBtn"
-    aria-label="Mon compte">
-    ♙
-  </button>
+    <!-- BRAND -->
+    <a href="#" class="brand">
 
-  <button class="icon-btn menu-btn" id="menuBtn"
-    aria-label="Menu">☰</button>
+      <img
+        src="assets/logo.png"
+        alt="ZANTHOR FLIX"
+        onerror="this.style.display='none'"
+      >
+
+      <span>
+        ZANTHOR <strong>FLIX</strong>
+      </span>
+
+    </a>
+
+
+    <!-- NAVIGATION -->
+    <nav id="navigation" class="navigation">
+
+      <a href="#" class="nav-link active">ACCUEIL</a>
+
+      <a href="#trending" class="nav-link">TENDANCES</a>
+
+      <a href="#movies" class="nav-link">FILMS</a>
+
+      <a href="#series" class="nav-link">SÉRIES</a>
+
+      <a href="#anime" class="nav-link">ANIME</a>
+
+      <a href="#allContent" class="nav-link">CATALOGUE</a>
+
+    </nav>
+
+
+    <!-- HEADER ACTIONS -->
+    <div class="header-actions">
+
+      <button
+        class="icon-btn"
+        id="searchToggle"
+        type="button"
+        aria-label="Rechercher"
+      >⌕</button>
+
+      <button
+        class="icon-btn"
+        id="profileBtn"
+        type="button"
+        aria-label="Mon compte"
+      >♙</button>
+
+      <button
+        class="icon-btn menu-btn"
+        id="menuBtn"
+        type="button"
+        aria-label="Menu"
+      >☰</button>
+
+    </div>
+
+  </div>
+
+</header>
+
+
+<!-- SEARCH -->
+<div class="search-panel" id="searchPanel">
+
+  <div class="container">
+
+    <div class="search-box">
+
+      <span>⌕</span>
+
+      <input
+        type="search"
+        id="searchInput"
+        placeholder="Rechercher un film, une série, un anime..."
+      >
+
+      <button
+        id="clearSearch"
+        type="button"
+        aria-label="Effacer"
+      >✕</button>
+
+    </div>
+
+  </div>
+
 </div>
-  <!-- SEARCH -->
-  <div class="search-panel" id="searchPanel">
-    <div class="container">
-      <div class="search-box">
-        <span>⌕</span>
-        <input type="search" id="searchInput"
-          placeholder="Rechercher un film, une série, un anime...">
-        <button id="clearSearch" aria-label="Effacer">✕</button>
-      </div>
-    </div>
-  </div>
 
-  <main>
 
-    <!-- HERO -->
-    <section class="hero">
-      <div class="hero-overlay"></div>
+<!-- MAIN -->
+<main>
 
-      <div class="container hero-inner">
-        <div class="hero-content">
-          <div class="hero-label">CINEMA EXPERIENCE</div>
 
-          <h1>ZANTHOR<br><span>FLIX ULTRA</span></h1>
+  <!-- HERO -->
+  <section class="hero">
 
-          <p class="hero-description">
-            Entrez dans un univers cinématographique.
-            Découvrez les films, séries et animes les plus
-            populaires du moment.
-          </p>
+    <div class="hero-overlay"></div>
 
-          <div class="hero-buttons">
-            <button class="primary-btn" id="heroWatch">
-              ▶ EXPLORER
-            </button>
+    <div class="container hero-inner">
 
-            <button class="secondary-btn" id="heroDetails">
-              ⓘ DÉCOUVRIR
-            </button>
-          </div>
-        </div>
-      </div>
-    </section>
+      <div class="hero-content">
 
-    <!-- TRENDING -->
-    <section class="section container" id="trending">
-      <div class="section-heading">
-        <div>
-          <span class="section-kicker">CE QUI FAIT LE BUZZ</span>
-          <h2>À LA UNE <span>DU MOMENT</span></h2>
+        <div class="hero-label">
+          CINEMA EXPERIENCE
         </div>
 
-        <div class="carousel-controls">
-          <button class="arrow-btn" data-scroll="trendingRow"
-            data-direction="left" aria-label="Précédent">‹</button>
-          <button class="arrow-btn" data-scroll="trendingRow"
-            data-direction="right" aria-label="Suivant">›</button>
-        </div>
-      </div>
+        <h1>
+          ZANTHOR<br>
+          <span>FLIX ULTRA</span>
+        </h1>
 
-      <div class="movie-row" id="trendingRow"></div>
-    </section>
-
-    <!-- MOVIES -->
-    <section class="section container" id="movies">
-      <div class="section-heading">
-        <div>
-          <span class="section-kicker">NOTRE SÉLECTION</span>
-          <h2>GRANDS <span>FILMS</span></h2>
-        </div>
-
-        <div class="carousel-controls">
-          <button class="arrow-btn" data-scroll="moviesRow"
-            data-direction="left" aria-label="Précédent">‹</button>
-          <button class="arrow-btn" data-scroll="moviesRow"
-            data-direction="right" aria-label="Suivant">›</button>
-        </div>
-      </div>
-
-      <div class="movie-row" id="moviesRow"></div>
-    </section>
-
-    <!-- SERIES -->
-    <section class="section container" id="series">
-      <div class="section-heading">
-        <div>
-          <span class="section-kicker">À SUIVRE ABSOLUMENT</span>
-          <h2>SÉRIES <span>EXCLUSIVES</span></h2>
-        </div>
-
-        <div class="carousel-controls">
-          <button class="arrow-btn" data-scroll="seriesRow"
-            data-direction="left" aria-label="Précédent">‹</button>
-          <button class="arrow-btn" data-scroll="seriesRow"
-            data-direction="right" aria-label="Suivant">›</button>
-        </div>
-      </div>
-
-      <div class="movie-row" id="seriesRow"></div>
-    </section>
-
-    <!-- ANIME -->
-    <section class="section container" id="anime">
-      <div class="section-heading">
-        <div>
-          <span class="section-kicker">ANIMATION JAPONAISE</span>
-          <h2>UNIVERS <span>ANIME</span></h2>
-        </div>
-
-        <div class="carousel-controls">
-          <button class="arrow-btn" data-scroll="animeRow"
-            data-direction="left" aria-label="Précédent">‹</button>
-          <button class="arrow-btn" data-scroll="animeRow"
-            data-direction="right" aria-label="Suivant">›</button>
-        </div>
-      </div>
-
-      <div class="movie-row" id="animeRow"></div>
-    </section>
-
-    <!-- CATALOGUE -->
-    <section class="catalog-section container" id="allContent">
-      <div class="section-heading">
-        <div>
-          <span class="section-kicker">TOUT LE DIVERTISSEMENT</span>
-          <h2>EXPLORER LE <span>CATALOGUE</span></h2>
-        </div>
-      </div>
-
-      <div class="catalog-filters">
-        <button class="filter active" data-filter="Tous">TOUS</button>
-        <button class="filter" data-filter="Film">FILMS</button>
-        <button class="filter" data-filter="Série">SÉRIES</button>
-        <button class="filter" data-filter="Anime">ANIME</button>
-        <button class="filter" data-filter="Action">ACTION</button>
-        <button class="filter" data-filter="Aventure">AVENTURE</button>
-        <button class="filter" data-filter="Drame">DRAME</button>
-        <button class="filter" data-filter="Science-fiction">SCI-FI</button>
-        <button class="filter" data-filter="Comédie">COMÉDIE</button>
-        <button class="filter" data-filter="Horreur">HORREUR</button>
-      </div>
-
-      <div class="catalog-grid" id="catalogGrid"></div>
-
-      <div class="empty-state" id="emptyState" style="display:none">
-        Aucun contenu trouvé.
-      </div>
-    </section>
-
-  </main>
-
-  <!-- MOVIE MODAL -->
-  <div class="movie-modal" id="movieModal"
-       aria-hidden="true">
-
-    <div class="modal-content">
-
-      <button class="modal-close" id="modalClose"
-        aria-label="Fermer">✕</button>
-
-      <img class="modal-cover" id="modalCover"
-        src="" alt="Affiche du film">
-
-      <div class="modal-body">
-        <h2 id="modalTitle">Titre du contenu</h2>
-
-        <div class="modal-category" id="modalCategory">FILM</div>
-
-        <div class="modal-meta" id="modalMeta">
-          Informations
-        </div>
-
-        <p class="modal-description" id="modalDescription">
-          Description du contenu.
+        <p class="hero-description">
+          Entrez dans un univers cinématographique.
+          Découvrez les films, séries et animes les plus
+          populaires du moment.
         </p>
 
-        <div class="modal-actions">
-          <button class="primary-btn" id="watchBtn">
-            ▶ REGARDER
+        <div class="hero-buttons">
+
+          <button class="primary-btn" id="heroWatch" type="button">
+            ▶ EXPLORER
           </button>
 
-          <button class="secondary-btn" id="downloadBtn">
-            ↓ TÉLÉCHARGER
+          <button class="secondary-btn" id="heroDetails" type="button">
+            ⓘ DÉCOUVRIR
           </button>
+
         </div>
 
-        <video class="video-player" id="videoPlayer"
-          controls playsinline hidden></video>
-
-        <p class="media-message" id="mediaMessage">
-          Informations de catalogue fournies par TMDB.
-        </p>
       </div>
 
     </div>
+
+  </section>
+
+
+  <!-- TRENDING -->
+  <section class="section container" id="trending">
+
+    <div class="section-heading">
+
+      <div>
+
+        <span class="section-kicker">
+          CE QUI FAIT LE BUZZ
+        </span>
+
+        <h2>
+          À LA UNE <span>DU MOMENT</span>
+        </h2>
+
+      </div>
+
+      <div class="carousel-controls">
+
+        <button
+          class="arrow-btn"
+          data-scroll="trendingRow"
+          data-direction="left"
+          aria-label="Précédent"
+        >‹</button>
+
+        <button
+          class="arrow-btn"
+          data-scroll="trendingRow"
+          data-direction="right"
+          aria-label="Suivant"
+        >›</button>
+
+      </div>
+
+    </div>
+
+    <div class="movie-row" id="trendingRow"></div>
+
+  </section>
+
+
+  <!-- MOVIES -->
+  <section class="section container" id="movies">
+
+    <div class="section-heading">
+
+      <div>
+
+        <span class="section-kicker">
+          NOTRE SÉLECTION
+        </span>
+
+        <h2>
+          GRANDS <span>FILMS</span>
+        </h2>
+
+      </div>
+
+      <div class="carousel-controls">
+
+        <button
+          class="arrow-btn"
+          data-scroll="moviesRow"
+          data-direction="left"
+          aria-label="Précédent"
+        >‹</button>
+
+        <button
+          class="arrow-btn"
+          data-scroll="moviesRow"
+          data-direction="right"
+          aria-label="Suivant"
+        >›</button>
+
+      </div>
+
+    </div>
+
+    <div class="movie-row" id="moviesRow"></div>
+
+  </section>
+
+
+  <!-- SERIES -->
+  <section class="section container" id="series">
+
+    <div class="section-heading">
+
+      <div>
+
+        <span class="section-kicker">
+          À SUIVRE ABSOLUMENT
+        </span>
+
+        <h2>
+          SÉRIES <span>EXCLUSIVES</span>
+        </h2>
+
+      </div>
+
+      <div class="carousel-controls">
+
+        <button
+          class="arrow-btn"
+          data-scroll="seriesRow"
+          data-direction="left"
+          aria-label="Précédent"
+        >‹</button>
+
+        <button
+          class="arrow-btn"
+          data-scroll="seriesRow"
+          data-direction="right"
+          aria-label="Suivant"
+        >›</button>
+
+      </div>
+
+    </div>
+
+    <div class="movie-row" id="seriesRow"></div>
+
+  </section>
+
+
+  <!-- ANIME -->
+  <section class="section container" id="anime">
+
+    <div class="section-heading">
+
+      <div>
+
+        <span class="section-kicker">
+          ANIMATION JAPONAISE
+        </span>
+
+        <h2>
+          UNIVERS <span>ANIME</span>
+        </h2>
+
+      </div>
+
+      <div class="carousel-controls">
+
+        <button
+          class="arrow-btn"
+          data-scroll="animeRow"
+          data-direction="left"
+          aria-label="Précédent"
+        >‹</button>
+
+        <button
+          class="arrow-btn"
+          data-scroll="animeRow"
+          data-direction="right"
+          aria-label="Suivant"
+        >›</button>
+
+      </div>
+
+    </div>
+
+    <div class="movie-row" id="animeRow"></div>
+
+  </section>
+
+
+  <!-- CATALOGUE -->
+  <section class="catalog-section container" id="allContent">
+
+    <div class="section-heading">
+
+      <div>
+
+        <span class="section-kicker">
+          TOUT LE DIVERTISSEMENT
+        </span>
+
+        <h2>
+          EXPLORER LE <span>CATALOGUE</span>
+        </h2>
+
+      </div>
+
+    </div>
+
+
+    <!-- FILTERS -->
+    <div class="catalog-filters">
+
+      <button class="filter active" data-filter="Tous">TOUS</button>
+
+      <button class="filter" data-filter="Film">FILMS</button>
+
+      <button class="filter" data-filter="Série">SÉRIES</button>
+
+      <button class="filter" data-filter="Anime">ANIME</button>
+
+      <button class="filter" data-filter="Action">ACTION</button>
+
+      <button class="filter" data-filter="Aventure">AVENTURE</button>
+
+      <button class="filter" data-filter="Drame">DRAME</button>
+
+      <button class="filter" data-filter="Science-fiction">SCI-FI</button>
+
+      <button class="filter" data-filter="Comédie">COMÉDIE</button>
+
+      <button class="filter" data-filter="Horreur">HORREUR</button>
+
+    </div>
+
+
+    <!-- DYNAMIC CATALOGUE -->
+    <div class="catalog-grid" id="catalogGrid"></div>
+
+
+    <div class="empty-state" id="emptyState" style="display:none">
+      Aucun contenu trouvé.
+    </div>
+
+  </section>
+
+</main>
+
+
+<!-- MOVIE MODAL -->
+<div
+  class="movie-modal"
+  id="movieModal"
+  aria-hidden="true"
+>
+
+  <div class="modal-content">
+
+    <button
+      class="modal-close"
+      id="modalClose"
+      aria-label="Fermer"
+      type="button"
+    >✕</button>
+
+    <img
+      class="modal-cover"
+      id="modalCover"
+      src=""
+      alt="Affiche du film"
+    >
+
+    <div class="modal-body">
+
+      <h2 id="modalTitle">
+        Titre du contenu
+      </h2>
+
+      <div class="modal-category" id="modalCategory">
+        FILM
+      </div>
+
+      <div class="modal-meta" id="modalMeta">
+        Informations
+      </div>
+
+      <p class="modal-description" id="modalDescription">
+        Description du contenu.
+      </p>
+
+      <div class="modal-actions">
+
+        <button
+          class="primary-btn"
+          id="watchBtn"
+          type="button"
+        >
+          ▶ REGARDER
+        </button>
+
+        <button
+          class="secondary-btn"
+          id="downloadBtn"
+          type="button"
+        >
+          ↓ TÉLÉCHARGER
+        </button>
+
+      </div>
+
+      <video
+        class="video-player"
+        id="videoPlayer"
+        controls
+        playsinline
+        hidden
+      ></video>
+
+      <p class="media-message" id="mediaMessage">
+        Informations de catalogue fournies par TMDB.
+      </p>
+
+    </div>
+
   </div>
-  
-  <!-- ZANTHOR FLIX VIDEO PLAYER -->
-<section class="player-screen" id="playerScreen" aria-hidden="true" hidden>
+
+</div>
+
+
+<!-- VIDEO PLAYER -->
+<section
+  class="player-screen"
+  id="playerScreen"
+  aria-hidden="true"
+  hidden
+>
 
   <div class="player-header">
-    <button class="player-back" id="playerBack">
+
+    <button
+      class="player-back"
+      id="playerBack"
+      type="button"
+    >
       ‹ RETOUR
     </button>
 
     <div class="player-brand">
       ZANTHOR <span>FLIX ULTRA</span>
     </div>
+
   </div>
+
 
   <div class="player-container">
 
     <div class="player-heading">
+
       <span>NOW PLAYING</span>
-      <h2 id="playerTitle">Titre du contenu</h2>
+
+      <h2 id="playerTitle">
+        Titre du contenu
+      </h2>
+
     </div>
 
+
     <div class="player-video-container">
+
       <video
         id="playerVideo"
         controls
@@ -312,43 +591,62 @@
       >
         Votre navigateur ne prend pas en charge la lecture vidéo.
       </video>
+
     </div>
+
 
     <p class="player-status" id="playerStatus">
       Préparation du lecteur...
     </p>
 
   </div>
+
 </section>
 
-  <!-- FOOTER -->
-  <footer>
-    <div class="container footer-content">
-      <div>
-        <div class="footer-brand">
-          ZANTHOR <span>FLIX ULTRA</span>
-        </div>
-        <p class="footer-text">
-          Votre univers cinématographique.<br>
-          Films • Séries • Anime
-        </p>
+
+<!-- FOOTER -->
+<footer>
+
+  <div class="container footer-content">
+
+    <div>
+
+      <div class="footer-brand">
+        ZANTHOR <span>FLIX ULTRA</span>
       </div>
 
       <p class="footer-text">
-        © 2026 ZANTHOR FLIX ULTRA.<br>
-        Informations de catalogue fournies par TMDB.<br>
-        Non approuvé ni certifié par TMDB.
+        Votre univers cinématographique.<br>
+        Films • Séries • Anime
       </p>
-    </div>
-  </footer>
 
-  <!-- NOTIFICATION -->
-  <div class="toast" id="toast"></div>
-  
-  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+    </div>
+
+
+    <p class="footer-text">
+      © 2026 ZANTHOR FLIX ULTRA.<br>
+      Informations de catalogue fournies par TMDB.<br>
+      Non approuvé ni certifié par TMDB.
+    </p>
+
+  </div>
+
+</footer>
+
+
+<!-- NOTIFICATION -->
+<div class="toast" id="toast"></div>
+
+
+<!-- FIREBASE -->
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+
 <script src="firebase-config.js"></script>
-  
+
+
+<!-- MAIN JAVASCRIPT -->
 <script src="script.js" defer></script>
 
 </body>
