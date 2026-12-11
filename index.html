@@ -16,7 +16,10 @@
 
 <body>
 
-<!-- ACCOUNT SYSTEM -->
+<!-- =====================================
+     ACCOUNT SYSTEM
+===================================== -->
+
 <section class="account-modal" id="accountModal" hidden>
   <div class="account-box">
 
@@ -35,37 +38,75 @@
     <!-- AUTH FORMS -->
     <div id="authForms">
 
-      <input
-        id="authName"
-        type="text"
-        placeholder="Votre nom"
-        autocomplete="name"
-        hidden
+      <!-- LOGIN FORM -->
+      <form id="loginForm">
+
+        <input
+          id="loginEmail"
+          type="email"
+          placeholder="Adresse email"
+          autocomplete="email"
+          required
+        >
+
+        <input
+          id="loginPassword"
+          type="password"
+          placeholder="Mot de passe"
+          autocomplete="current-password"
+          required
+        >
+
+        <button id="emailAuthBtn" type="submit">
+          SE CONNECTER
+        </button>
+
+      </form>
+
+      <!-- REGISTER FORM -->
+      <form id="registerForm" hidden>
+
+        <input
+          id="registerName"
+          type="text"
+          placeholder="Votre nom"
+          autocomplete="name"
+        >
+
+        <input
+          id="registerEmail"
+          type="email"
+          placeholder="Adresse email"
+          autocomplete="email"
+          required
+        >
+
+        <input
+          id="registerPassword"
+          type="password"
+          placeholder="Créer un mot de passe"
+          autocomplete="new-password"
+          minlength="6"
+          required
+        >
+
+        <button id="registerBtn" type="submit">
+          CRÉER MON COMPTE
+        </button>
+
+      </form>
+
+      <button
+        id="googleLoginBtn"
+        type="button"
       >
-
-      <input
-        id="authEmail"
-        type="email"
-        placeholder="Adresse email"
-        autocomplete="email"
-      >
-
-      <input
-        id="authPassword"
-        type="password"
-        placeholder="Mot de passe"
-        autocomplete="current-password"
-      >
-
-      <button id="emailAuthBtn" type="button">
-        SE CONNECTER
-      </button>
-
-      <button id="googleAuthBtn" type="button">
         CONTINUER AVEC GOOGLE
       </button>
 
-      <button id="authSwitchBtn" type="button">
+      <button
+        id="authSwitchBtn"
+        type="button"
+      >
         Créer un compte
       </button>
 
@@ -90,12 +131,14 @@
 </section>
 
 
-<!-- HEADER -->
+<!-- =====================================
+     HEADER
+===================================== -->
+
 <header class="header">
 
   <div class="container header-inner">
 
-    <!-- BRAND -->
     <a href="#" class="brand">
 
       <img
@@ -109,7 +152,6 @@
       </span>
 
     </a>
-
 
     <!-- NAVIGATION -->
     <nav id="navigation" class="navigation">
@@ -127,7 +169,6 @@
       <a href="#allContent" class="nav-link">CATALOGUE</a>
 
     </nav>
-
 
     <!-- HEADER ACTIONS -->
     <div class="header-actions">
@@ -160,8 +201,11 @@
 </header>
 
 
-<!-- SEARCH -->
-<div class="search-panel" id="searchPanel">
+<!-- =====================================
+     SEARCH
+===================================== -->
+
+<div class="search-panel" id="searchPanel" hidden>
 
   <div class="container">
 
@@ -188,9 +232,11 @@
 </div>
 
 
-<!-- MAIN -->
-<main>
+<!-- =====================================
+     MAIN
+===================================== -->
 
+<main>
 
   <!-- HERO -->
   <section class="hero">
@@ -218,11 +264,19 @@
 
         <div class="hero-buttons">
 
-          <button class="primary-btn" id="heroWatch" type="button">
+          <button
+            class="primary-btn"
+            id="heroWatch"
+            type="button"
+          >
             ▶ EXPLORER
           </button>
 
-          <button class="secondary-btn" id="heroDetails" type="button">
+          <button
+            class="secondary-btn"
+            id="heroDetails"
+            type="button"
+          >
             ⓘ DÉCOUVRIR
           </button>
 
@@ -235,7 +289,10 @@
   </section>
 
 
-  <!-- TRENDING -->
+  <!-- =====================================
+       TRENDING
+  ===================================== -->
+
   <section class="section container" id="trending">
 
     <div class="section-heading">
@@ -258,14 +315,14 @@
           class="arrow-btn"
           data-scroll="trendingRow"
           data-direction="left"
-          aria-label="Précédent"
+          type="button"
         >‹</button>
 
         <button
           class="arrow-btn"
           data-scroll="trendingRow"
           data-direction="right"
-          aria-label="Suivant"
+          type="button"
         >›</button>
 
       </div>
@@ -277,7 +334,10 @@
   </section>
 
 
-  <!-- MOVIES -->
+  <!-- =====================================
+       MOVIES
+  ===================================== -->
+
   <section class="section container" id="movies">
 
     <div class="section-heading">
@@ -300,14 +360,14 @@
           class="arrow-btn"
           data-scroll="moviesRow"
           data-direction="left"
-          aria-label="Précédent"
+          type="button"
         >‹</button>
 
         <button
           class="arrow-btn"
           data-scroll="moviesRow"
           data-direction="right"
-          aria-label="Suivant"
+          type="button"
         >›</button>
 
       </div>
@@ -319,7 +379,10 @@
   </section>
 
 
-  <!-- SERIES -->
+  <!-- =====================================
+       SERIES
+  ===================================== -->
+
   <section class="section container" id="series">
 
     <div class="section-heading">
@@ -342,14 +405,14 @@
           class="arrow-btn"
           data-scroll="seriesRow"
           data-direction="left"
-          aria-label="Précédent"
+          type="button"
         >‹</button>
 
         <button
           class="arrow-btn"
           data-scroll="seriesRow"
           data-direction="right"
-          aria-label="Suivant"
+          type="button"
         >›</button>
 
       </div>
@@ -361,7 +424,10 @@
   </section>
 
 
-  <!-- ANIME -->
+  <!-- =====================================
+       ANIME
+  ===================================== -->
+
   <section class="section container" id="anime">
 
     <div class="section-heading">
@@ -384,14 +450,14 @@
           class="arrow-btn"
           data-scroll="animeRow"
           data-direction="left"
-          aria-label="Précédent"
+          type="button"
         >‹</button>
 
         <button
           class="arrow-btn"
           data-scroll="animeRow"
           data-direction="right"
-          aria-label="Suivant"
+          type="button"
         >›</button>
 
       </div>
@@ -403,7 +469,10 @@
   </section>
 
 
-  <!-- CATALOGUE -->
+  <!-- =====================================
+       CATALOGUE
+  ===================================== -->
+
   <section class="catalog-section container" id="allContent">
 
     <div class="section-heading">
@@ -422,38 +491,59 @@
 
     </div>
 
-
     <!-- FILTERS -->
     <div class="catalog-filters">
 
-      <button class="filter active" data-filter="Tous">TOUS</button>
+      <button class="filter active" data-filter="Tous" type="button">
+        TOUS
+      </button>
 
-      <button class="filter" data-filter="Film">FILMS</button>
+      <button class="filter" data-filter="Film" type="button">
+        FILMS
+      </button>
 
-      <button class="filter" data-filter="Série">SÉRIES</button>
+      <button class="filter" data-filter="Série" type="button">
+        SÉRIES
+      </button>
 
-      <button class="filter" data-filter="Anime">ANIME</button>
+      <button class="filter" data-filter="Anime" type="button">
+        ANIME
+      </button>
 
-      <button class="filter" data-filter="Action">ACTION</button>
+      <button class="filter" data-filter="Action" type="button">
+        ACTION
+      </button>
 
-      <button class="filter" data-filter="Aventure">AVENTURE</button>
+      <button class="filter" data-filter="Aventure" type="button">
+        AVENTURE
+      </button>
 
-      <button class="filter" data-filter="Drame">DRAME</button>
+      <button class="filter" data-filter="Drame" type="button">
+        DRAME
+      </button>
 
-      <button class="filter" data-filter="Science-fiction">SCI-FI</button>
+      <button class="filter" data-filter="Science-fiction" type="button">
+        SCI-FI
+      </button>
 
-      <button class="filter" data-filter="Comédie">COMÉDIE</button>
+      <button class="filter" data-filter="Comédie" type="button">
+        COMÉDIE
+      </button>
 
-      <button class="filter" data-filter="Horreur">HORREUR</button>
+      <button class="filter" data-filter="Horreur" type="button">
+        HORREUR
+      </button>
 
     </div>
 
+    <!-- CATALOGUE GRID -->
+    <div class="catalog-grid" id="catalogueGrid"></div>
 
-    <!-- DYNAMIC CATALOGUE -->
-    <div class="catalog-grid" id="catalogGrid"></div>
-
-
-    <div class="empty-state" id="emptyState" style="display:none">
+    <div
+      class="empty-state"
+      id="emptyState"
+      style="display:none"
+    >
       Aucun contenu trouvé.
     </div>
 
@@ -462,44 +552,58 @@
 </main>
 
 
-<!-- MOVIE MODAL -->
+<!-- =====================================
+     MOVIE MODAL
+===================================== -->
+
 <div
   class="movie-modal"
   id="movieModal"
   aria-hidden="true"
+  hidden
 >
 
   <div class="modal-content">
 
     <button
       class="modal-close"
-      id="modalClose"
+      id="movieClose"
       aria-label="Fermer"
       type="button"
     >✕</button>
 
     <img
       class="modal-cover"
-      id="modalCover"
+      id="movieBackdrop"
       src=""
-      alt="Affiche du film"
+      alt="Affiche du contenu"
     >
 
     <div class="modal-body">
 
-      <h2 id="modalTitle">
+      <h2 id="movieTitle">
         Titre du contenu
       </h2>
 
-      <div class="modal-category" id="modalCategory">
+      <div
+        class="modal-category"
+        id="movieCategory"
+      >
         FILM
       </div>
 
-      <div class="modal-meta" id="modalMeta">
-        Informations
+      <div class="modal-meta">
+
+        <span id="movieYear"></span>
+
+        <span id="movieRating"></span>
+
       </div>
 
-      <p class="modal-description" id="modalDescription">
+      <p
+        class="modal-description"
+        id="movieOverview"
+      >
         Description du contenu.
       </p>
 
@@ -510,7 +614,7 @@
           id="watchBtn"
           type="button"
         >
-          ▶ REGARDER
+          ▶ BANDE-ANNONCE
         </button>
 
         <button
@@ -523,18 +627,6 @@
 
       </div>
 
-      <video
-        class="video-player"
-        id="videoPlayer"
-        controls
-        playsinline
-        hidden
-      ></video>
-
-      <p class="media-message" id="mediaMessage">
-        Informations de catalogue fournies par TMDB.
-      </p>
-
     </div>
 
   </div>
@@ -542,7 +634,10 @@
 </div>
 
 
-<!-- VIDEO PLAYER -->
+<!-- =====================================
+     VIDEO PLAYER
+===================================== -->
+
 <section
   class="player-screen"
   id="playerScreen"
@@ -566,7 +661,6 @@
 
   </div>
 
-
   <div class="player-container">
 
     <div class="player-heading">
@@ -579,7 +673,6 @@
 
     </div>
 
-
     <div class="player-video-container">
 
       <video
@@ -587,13 +680,11 @@
         controls
         playsinline
         preload="metadata"
-        poster=""
       >
         Votre navigateur ne prend pas en charge la lecture vidéo.
       </video>
 
     </div>
-
 
     <p class="player-status" id="playerStatus">
       Préparation du lecteur...
@@ -604,7 +695,10 @@
 </section>
 
 
-<!-- FOOTER -->
+<!-- =====================================
+     FOOTER
+===================================== -->
+
 <footer>
 
   <div class="container footer-content">
@@ -622,7 +716,6 @@
 
     </div>
 
-
     <p class="footer-text">
       © 2026 ZANTHOR FLIX ULTRA.<br>
       Informations de catalogue fournies par TMDB.<br>
@@ -634,11 +727,17 @@
 </footer>
 
 
-<!-- NOTIFICATION -->
-<div class="toast" id="toast"></div>
+<!-- =====================================
+     NOTIFICATIONS
+===================================== -->
+
+<div class="toast" id="toast" role="status"></div>
 
 
-<!-- FIREBASE -->
+<!-- =====================================
+     FIREBASE
+===================================== -->
+
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
@@ -646,7 +745,10 @@
 <script src="firebase-config.js"></script>
 
 
-<!-- MAIN JAVASCRIPT -->
+<!-- =====================================
+     MAIN SCRIPT
+===================================== -->
+
 <script src="script.js" defer></script>
 
 </body>
