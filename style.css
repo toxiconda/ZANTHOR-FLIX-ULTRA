@@ -45,19 +45,23 @@ a {
   text-decoration: none;
 }
 
+img {
+  max-width: 100%;
+}
+
 .container {
   width: min(1450px, 92%);
   margin: 0 auto;
 }
 
-/* HEADER */
+/* ================= HEADER ================= */
 
 .header {
   height: 76px;
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(8,9,13,.96);
+  background: rgba(8,9,13,.97);
   border-bottom: 1px solid var(--border);
   backdrop-filter: blur(18px);
 }
@@ -67,7 +71,7 @@ a {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 25px;
+  gap: 20px;
 }
 
 .brand {
@@ -87,6 +91,7 @@ a {
   font-size: 19px;
   font-weight: 900;
   letter-spacing: .7px;
+  white-space: nowrap;
 }
 
 .brand strong {
@@ -112,15 +117,25 @@ a {
   color: var(--red2);
 }
 
+/* HEADER BUTTONS */
+
 .header-actions {
   display: flex;
   align-items: center;
+  justify-content: flex-end;
   gap: 10px;
+  flex-shrink: 0;
 }
 
 .icon-btn {
-  width: 42px;
-  height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 44px;
+  width: 44px;
+  min-width: 44px;
+  height: 44px;
+  padding: 0;
   border: 1px solid var(--border);
   border-radius: 50%;
   background: var(--panel);
@@ -131,13 +146,49 @@ a {
 
 .icon-btn:hover {
   background: var(--red);
+  border-color: var(--red);
+}
+
+/* PROFILE BUTTON */
+
+#profileBtn {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 44px !important;
+  width: 44px !important;
+  min-width: 44px !important;
+  max-width: 44px !important;
+  height: 44px !important;
+  padding: 0 !important;
+  margin: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  border-radius: 50%;
+  border: 1px solid #292b33;
+  background: #111218;
+  color: white;
+  font-size: 19px;
+  cursor: pointer;
+}
+
+#profileBtn.logged-in {
+  border-color: var(--red);
+  color: var(--red2);
+}
+
+#profileBtn svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
 }
 
 .menu-btn {
   display: none;
 }
 
-/* SEARCH */
+/* ================= SEARCH ================= */
 
 .search-panel {
   display: none;
@@ -176,7 +227,7 @@ a {
   border: none;
 }
 
-/* HERO */
+/* ================= HERO ================= */
 
 .hero {
   min-height: 590px;
@@ -193,13 +244,23 @@ a {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(90deg, #08090d 0%, rgba(8,9,13,.9) 35%, rgba(8,9,13,.18) 100%),
-    linear-gradient(0deg, #08090d 0%, transparent 55%);
+    linear-gradient(
+      90deg,
+      #08090d 0%,
+      rgba(8,9,13,.9) 35%,
+      rgba(8,9,13,.18) 100%
+    ),
+    linear-gradient(
+      0deg,
+      #08090d 0%,
+      transparent 55%
+    );
 }
 
 .hero-inner {
   position: relative;
   z-index: 2;
+  width: 100%;
 }
 
 .hero-content {
@@ -287,7 +348,7 @@ a {
   color: black;
 }
 
-/* SECTIONS */
+/* ================= SECTIONS ================= */
 
 .section {
   padding-top: 65px;
@@ -344,7 +405,7 @@ a {
   background: var(--red);
 }
 
-/* MOVIE ROW */
+/* ================= MOVIE ROW ================= */
 
 .movie-row {
   width: 100%;
@@ -363,8 +424,6 @@ a {
 .movie-row::-webkit-scrollbar {
   display: none;
 }
-
-/* DYNAMIC CARDS - SCRIPT.JS */
 
 .media-card {
   flex: 0 0 175px;
@@ -414,30 +473,28 @@ a {
   font-weight: 1000;
 }
 
-.rating {
+.rating,
+.card-type {
   position: absolute;
   top: 9px;
-  right: 8px;
   z-index: 4;
   padding: 5px 7px;
   border-radius: 5px;
-  background: rgba(0,0,0,.85);
-  color: #ffd36a;
   font-size: 11px;
   font-weight: 900;
 }
 
+.rating {
+  right: 8px;
+  background: rgba(0,0,0,.85);
+  color: #ffd36a;
+}
+
 .card-type {
-  position: absolute;
-  top: 9px;
   left: 8px;
-  z-index: 4;
-  padding: 5px 7px;
-  border-radius: 5px;
   background: var(--red);
   color: white;
   font-size: 9px;
-  font-weight: 900;
 }
 
 .poster-overlay {
@@ -482,7 +539,7 @@ a {
   font-size: 11px;
 }
 
-/* CATALOGUE */
+/* ================= CATALOGUE ================= */
 
 .catalog-section {
   padding-top: 85px;
@@ -538,7 +595,7 @@ a {
   text-align: center;
 }
 
-/* MODAL */
+/* ================= MOVIE MODAL ================= */
 
 .movie-modal {
   position: fixed;
@@ -643,7 +700,181 @@ a {
   line-height: 1.7;
 }
 
-/* FOOTER */
+/* ================= VIDEO PLAYER ================= */
+
+.player-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  min-height: 100vh;
+  overflow-y: auto;
+  background: #050609;
+  color: #fff;
+  padding: 20px;
+}
+
+.player-screen[hidden] {
+  display: none !important;
+}
+
+.player-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 10px 0 25px;
+  border-bottom: 1px solid #24242b;
+}
+
+.player-back {
+  background: #17171d;
+  color: white;
+  border: 1px solid #393943;
+  padding: 12px 18px;
+  border-radius: 8px;
+}
+
+.player-brand {
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.player-brand span {
+  color: var(--red);
+}
+
+.player-container {
+  width: 100%;
+  max-width: 1100px;
+  margin: 45px auto;
+}
+
+.player-heading span {
+  color: var(--red);
+  font-size: 11px;
+  letter-spacing: 3px;
+}
+
+.player-heading h2 {
+  font-size: 26px;
+  margin: 10px 0 25px;
+}
+
+.player-video-container {
+  width: 100%;
+  background: #000;
+  border: 1px solid #292932;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+#playerVideo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #000;
+}
+
+.player-status {
+  color: #aaa;
+  font-size: 13px;
+  margin-top: 15px;
+}
+
+/* ================= ACCOUNT ================= */
+
+.account-modal[hidden],
+#accountProfile[hidden],
+#authForms[hidden] {
+  display: none !important;
+}
+
+.account-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  background: rgba(0,0,0,.88);
+}
+
+.account-box {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  padding: 30px 22px;
+  background: #101014;
+  color: white;
+  border: 1px solid #292932;
+  border-radius: 16px;
+}
+
+.account-brand {
+  font-weight: 900;
+  letter-spacing: 2px;
+  margin-bottom: 25px;
+}
+
+.account-brand span {
+  color: var(--red);
+}
+
+.account-box h2 {
+  margin-bottom: 8px;
+}
+
+.account-box p {
+  color: #aaa;
+}
+
+.account-box input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 14px;
+  margin: 8px 0;
+  color: white;
+  background: #202027;
+  border: 1px solid #393943;
+  border-radius: 8px;
+}
+
+.account-box button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 12px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--red);
+  color: white;
+  font-weight: 800;
+}
+
+.account-box #googleAuthBtn {
+  background: #292932;
+}
+
+.account-box #authSwitchBtn {
+  background: transparent;
+  color: #ddd;
+}
+
+.account-close {
+  position: absolute;
+  right: 15px;
+  top: 12px;
+  width: 38px !important;
+  padding: 5px !important;
+  background: transparent !important;
+  font-size: 25px;
+}
+
+#authError {
+  color: #ff5964;
+  font-size: 13px;
+}
+
+/* ================= FOOTER ================= */
 
 footer {
   margin-top: 35px;
@@ -676,13 +907,13 @@ footer {
   line-height: 1.8;
 }
 
-/* TOAST */
+/* ================= TOAST ================= */
 
 .toast {
   position: fixed;
   left: 50%;
   bottom: 25px;
-  z-index: 1000;
+  z-index: 10001;
   max-width: 90%;
   padding: 13px 20px;
   border: 1px solid var(--border);
@@ -702,9 +933,9 @@ footer {
   transform: translate(-50%, 0);
 }
 
-/* RESPONSIVE TABLET */
+/* ================= TABLET ================= */
 
-@media(max-width:1000px) {
+@media (max-width: 1000px) {
   .navigation {
     gap: 13px;
   }
@@ -722,9 +953,9 @@ footer {
   }
 }
 
-/* RESPONSIVE MOBILE */
+/* ================= MOBILE ================= */
 
-@media(max-width:700px) {
+@media (max-width: 700px) {
   .container {
     width: 92%;
   }
@@ -734,11 +965,12 @@ footer {
   }
 
   .header-inner {
-    gap: 10px;
+    gap: 8px;
   }
 
   .brand {
     gap: 7px;
+    min-width: 0;
   }
 
   .brand img {
@@ -754,14 +986,18 @@ footer {
     gap: 7px;
   }
 
-  .icon-btn {
-    width: 39px;
-    height: 39px;
+  .icon-btn,
+  #profileBtn {
+    width: 39px !important;
+    min-width: 39px !important;
+    max-width: 39px !important;
+    height: 39px !important;
+    flex-basis: 39px !important;
     font-size: 17px;
   }
 
   .menu-btn {
-    display: block;
+    display: inline-flex;
   }
 
   .navigation {
@@ -793,8 +1029,16 @@ footer {
 
   .hero-overlay {
     background:
-      linear-gradient(90deg, rgba(8,9,13,.96), rgba(8,9,13,.45)),
-      linear-gradient(0deg, #08090d 0%, transparent 70%);
+      linear-gradient(
+        90deg,
+        rgba(8,9,13,.96),
+        rgba(8,9,13,.45)
+      ),
+      linear-gradient(
+        0deg,
+        #08090d 0%,
+        transparent 70%
+      );
   }
 
   .hero-content {
@@ -883,11 +1127,27 @@ footer {
     align-items: flex-start;
     flex-direction: column;
   }
+
+  .player-screen {
+    padding: 12px;
+  }
+
+  .player-container {
+    margin-top: 30px;
+  }
+
+  .player-heading h2 {
+    font-size: 20px;
+  }
+
+  .player-brand {
+    font-size: 12px;
+  }
 }
 
-/* SMALL MOBILE */
+/* ================= SMALL MOBILE ================= */
 
-@media(max-width:380px) {
+@media (max-width: 380px) {
   .brand span {
     font-size: 12px;
   }
@@ -897,9 +1157,13 @@ footer {
     height: 33px;
   }
 
-  .icon-btn {
-    width: 35px;
-    height: 35px;
+  .icon-btn,
+  #profileBtn {
+    width: 35px !important;
+    min-width: 35px !important;
+    max-width: 35px !important;
+    height: 35px !important;
+    flex-basis: 35px !important;
   }
 
   .header-actions {
@@ -919,268 +1183,4 @@ footer {
   .section-heading h2 {
     font-size: 17px;
   }
-}
-
-
-/* ZANTHOR FLIX VIDEO PLAYER */
-
-.player-screen {
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  min-height: 100vh;
-  overflow-y: auto;
-  background: #050609;
-  color: #fff;
-  padding: 20px;
-}
-
-.player-screen[hidden] {
-  display: none !important;
-}
-
-.player-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 15px;
-  padding: 10px 0 25px;
-  border-bottom: 1px solid #24242b;
-}
-
-.player-back {
-  background: #17171d;
-  color: white;
-  border: 1px solid #393943;
-  padding: 12px 18px;
-  border-radius: 8px;
-  cursor: pointer;
-}
-
-.player-brand {
-  font-weight: 900;
-  letter-spacing: 2px;
-}
-
-.player-brand span {
-  color: #e50914;
-}
-
-.player-container {
-  width: 100%;
-  max-width: 1100px;
-  margin: 45px auto;
-}
-
-.player-heading span {
-  color: #e50914;
-  font-size: 11px;
-  letter-spacing: 3px;
-}
-
-.player-heading h2 {
-  font-size: 26px;
-  margin: 10px 0 25px;
-}
-
-.player-video-container {
-  width: 100%;
-  background: #000;
-  border: 1px solid #292932;
-  border-radius: 12px;
-  overflow: hidden;
-}
-
-#playerVideo {
-  display: block;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  background: #000;
-}
-
-.player-status {
-  color: #aaa;
-  font-size: 13px;
-  margin-top: 15px;
-}
-
-@media (max-width: 600px) {
-  .player-screen {
-    padding: 12px;
-  }
-
-  .player-container {
-    margin-top: 30px;
-  }
-
-  .player-heading h2 {
-    font-size: 20px;
-  }
-
-  .player-brand {
-    font-size: 12px;
-  }
-}
-
-
-.account-modal[hidden],
-#accountProfile[hidden],
-#authForms[hidden] {
-  display: none !important;
-}
-
-.account-modal {
-  position: fixed;
-  inset: 0;
-  z-index: 10000;
-  display: grid;
-  place-items: center;
-  padding: 18px;
-  background: rgba(0,0,0,.88);
-}
-
-.account-box {
-  position: relative;
-  width: 100%;
-  max-width: 420px;
-  padding: 30px 22px;
-  background: #101014;
-  color: white;
-  border: 1px solid #292932;
-  border-radius: 16px;
-}
-
-.account-brand {
-  font-weight: 900;
-  letter-spacing: 2px;
-  margin-bottom: 25px;
-}
-
-.account-brand span {
-  color: #e50914;
-}
-
-.account-box h2 {
-  margin-bottom: 8px;
-}
-
-.account-box p {
-  color: #aaa;
-}
-
-.account-box input {
-  width: 100%;
-  box-sizing: border-box;
-  padding: 14px;
-  margin: 8px 0;
-  color: white;
-  background: #202027;
-  border: 1px solid #393943;
-  border-radius: 8px;
-}
-
-.account-box button {
-  width: 100%;
-  padding: 14px;
-  margin-top: 12px;
-  border: 0;
-  border-radius: 8px;
-  background: #e50914;
-  color: white;
-  font-weight: 800;
-  cursor: pointer;
-}
-
-.account-box #googleAuthBtn {
-  background: #292932;
-}
-
-.account-box #authSwitchBtn {
-  background: transparent;
-  color: #ddd;
-}
-
-.account-close {
-  position: absolute;
-  right: 15px;
-  top: 12px;
-  width: 38px !important;
-  padding: 5px !important;
-  background: transparent !important;
-  font-size: 25px;
-}
-
-#authError {
-  color: #ff5964;
-  font-size: 13px;
-}
-/* ZANTHOR PROFILE BUTTON */
-#profileBtn {
-  display: flex !important;
-  align-items: center;
-  justify-content: center;
-
-  width: 44px !important;
-  min-width: 44px !important;
-  max-width: 44px !important;
-  height: 44px !important;
-
-  flex: 0 0 44px !important;
-  box-sizing: border-box;
-
-  padding: 0 !important;
-  margin: 0;
-
-  border-radius: 50%;
-  background: #111218;
-  color: #ffffff;
-  border: 1px solid #292b33;
-
-  cursor: pointer;
-  overflow: hidden;
-}
-
-#profileBtn.logged-in {
-  border-color: #ff1744;
-  color: #ff2547;
-}
-
-#profileBtn svg {
-  width: 20px;
-  height: 20px;
-  display: block;
-  flex-shrink: 0;
-}
-.header-actions {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 10px;
-  flex-shrink: 0;
-}
-
-.header-actions #profileBtn.icon-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex: 0 0 44px;
-  width: 44px;
-  min-width: 44px;
-  max-width: 44px;
-  height: 44px;
-  padding: 0;
-  border-radius: 50%;
-  white-space: nowrap;
-  overflow: hidden;
-  font-size: 19px;
-}
-
-.header-actions #profileBtn.logged-in {
-  color: #ff1744;
-  border-color: #ff1744;
-}
-
-.header-actions #profileBtn svg {
-  width: 20px;
-  height: 20px;
 }
