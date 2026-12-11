@@ -865,10 +865,10 @@ function updateAuthForm() {
   }
 }
 
+
 function displayUser(user) {
   const forms = $("#authForms");
   const profile = $("#accountProfile");
-
   const userName = $("#accountUserName");
   const userEmail = $("#accountUserEmail");
   const profileButton = $("#profileBtn");
@@ -886,27 +886,26 @@ function displayUser(user) {
       userEmail.textContent = user.email || "";
     }
 
-if (profileButton) {
-  profileButton.innerHTML = "👤";
-  profileButton.title = user.displayName || "Mon profil";
-  profileButton.classList.add("logged-in");
-}
+    if (profileButton) {
+      profileButton.textContent = "👤";
       profileButton.title = user.displayName || "Mon compte";
       profileButton.setAttribute("aria-label", "Mon compte");
       profileButton.classList.add("logged-in");
     }
-if (profileButton) {
-  profileButton.textContent = "CONNEXION";
-  profileButton.title = "Se connecter";
-  profileButton.classList.remove("logged-in");
-}
 
-      profileButton.title = "Mon compte";
-      profileButton.setAttribute("aria-label", "Mon compte");
+  } else {
+    if (forms) forms.hidden = false;
+    if (profile) profile.hidden = true;
+
+    if (profileButton) {
+      profileButton.textContent = "♙";
+      profileButton.title = "Se connecter";
+      profileButton.setAttribute("aria-label", "Se connecter");
       profileButton.classList.remove("logged-in");
     }
   }
 }
+
 
 function getAuthErrorMessage(error) {
   const messages = {
@@ -1141,11 +1140,11 @@ function setupAuth() {
 
       closeAccountModal();
 
+    
     } catch (error) {
-  console.error("GOOGLE AUTH ERROR:", {
-    code: error.code,
-    message: error.message
-  });
+      console.error("Erreur déconnexion :", error);
+      showAuthError(getAuthErrorMessage(error));
+    }
 
   showAuthError(
     "ERREUR: " + error.code + " — " + error.message
